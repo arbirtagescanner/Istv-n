@@ -1,1268 +1,2703 @@
 <!DOCTYPE html>
 <html lang="hu">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kurucz István – Munkavédelem | Miskolc</title>
-  <meta name="description" content="Munkavédelmi szaktanácsadás, kockázatértékelés, oktatás és balesetkivizsgálás Miskolcon és Borsod-Abaúj-Zemplén vármegyében. Kurucz István egyéni vállalkozó." />
-
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-
-  <!-- Google Fonts: Oswald (crisp uppercase headings like cube.hu) & Inter (readable body) -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kurucz István – Munkavédelmi Szakember, Miskolc</title>
+  
+  <!-- Fonts & Icons -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
-
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            brandDark: '#0B1218',
-            navy: {
-              DEFAULT: '#0F2942',
-              light: '#1B3E60',
-            },
-            amberSafe: {
-              DEFAULT: '#F59E0B',
-              hover: '#D97706',
-              light: '#FEF3C7',
-            },
-            surface: '#F4F6F8',
-          },
-          fontFamily: {
-            heading: ['Oswald', 'Inter', 'sans-serif'],
-            sans: ['Inter', 'sans-serif'],
-          },
-          boxShadow: {
-            card: '0 4px 20px -2px rgba(11, 18, 24, 0.06)',
-            cardHover: '0 18px 36px -10px rgba(11, 18, 24, 0.14)',
-          }
-        }
-      }
-    };
-  </script>
-
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
   <style>
-    /* Thin scroll-progress indicator */
-    #scroll-progress {
+    /* DESIGN SYSTEM (Вариант А: Изумрудно-зеленый + теплый амбер + графит + архитектурный светлый фон) */
+    :root {
+      --color-primary: #0B6E5C;        /* Deep Emerald Green */
+      --color-primary-dark: #074B3E;   /* Dark Forest Emerald */
+      --color-primary-light: #EBF7F4;  /* Very Soft Sage Tint */
+      --color-accent: #E09F3E;         /* Warm Amber Gold */
+      --color-accent-dark: #B87A21;    /* Deep Amber */
+      --color-text-dark: #14211D;      /* Deep Graphite */
+      --color-text-muted: #4F5E59;     /* Slate Muted Green-Gray */
+      --color-bg-base: #F6F8F5;        /* Light Architectural Warm Gray/Sage */
+      --color-bg-white: #FFFFFF;
+      --color-border: #E2E8E4;         /* Soft Border */
+      --color-card-shadow: 0 4px 20px rgba(11, 110, 92, 0.04);
+      --font-main: 'Plus Jakarta Sans', sans-serif;
+      --font-body: 'Inter', sans-serif;
+      --transition-smooth: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background-color: var(--color-bg-base);
+      color: var(--color-text-dark);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, .font-heading {
+      font-family: var(--font-main);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    /* Scroll progress bar */
+    .scroll-progress {
       position: fixed;
       top: 0;
       left: 0;
       height: 3px;
+      background: linear-gradient(90deg, var(--color-accent), var(--color-primary));
       width: 0%;
-      background: linear-gradient(90deg, #F59E0B, #FBBF24);
-      z-index: 60;
-      transition: width 0.08s linear;
+      z-index: 1001;
+      transition: width 0.1s ease-out;
     }
 
-    /* Smooth SPA view transitions */
-    .view-section {
-      display: none;
-      opacity: 0;
-      transform: translateY(16px);
-      transition: opacity 0.36s cubic-bezier(0.22, 1, 0.36, 1),
-                  transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+    /* HEADER & NAVIGATION */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--color-border);
+      z-index: 1000;
+      transition: var(--transition-smooth);
     }
-    .view-section.active {
+
+    header.scrolled {
+      padding: 10px 0;
+      box-shadow: 0 4px 25px rgba(20, 33, 29, 0.05);
+    }
+
+    .nav-container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* Custom geometric logo matching user design */
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .logo-mark {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .logo-k {
+      font-family: var(--font-main);
+      font-weight: 800;
+      font-size: 28px;
+      color: var(--color-primary);
+      line-height: 1;
+      display: inline-block;
+    }
+
+    .logo-i {
+      display: inline-block;
+      width: 8px;
+      height: 28px;
+      background: var(--color-accent);
+      border-radius: 2px;
+      margin-left: 2px;
+    }
+
+    .logo-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .logo-title {
+      font-family: var(--font-main);
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--color-text-dark);
+      letter-spacing: 0.05em;
+      line-height: 1.1;
+      text-transform: uppercase;
+    }
+
+    .logo-subtitle {
+      font-family: var(--font-body);
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--color-text-muted);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      line-height: 1.2;
+      margin-top: 2px;
+    }
+
+    .nav-menu {
+      display: flex;
+      gap: 28px;
+      align-items: center;
+      list-style: none;
+    }
+
+    .nav-link {
+      text-decoration: none;
+      color: var(--color-text-dark);
+      font-family: var(--font-main);
+      font-weight: 600;
+      font-size: 14px;
+      letter-spacing: -0.01em;
+      transition: var(--transition-smooth);
+      position: relative;
+      padding: 6px 0;
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background-color: var(--color-primary);
+      transition: var(--transition-smooth);
+    }
+
+    .nav-link:hover, .nav-link.active {
+      color: var(--color-primary);
+    }
+
+    .nav-link:hover::after, .nav-link.active::after {
+      width: 100%;
+    }
+
+    .nav-btn {
+      background-color: var(--color-primary);
+      color: #FFFFFF;
+      font-family: var(--font-main);
+      font-weight: 700;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      padding: 10px 20px;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: var(--transition-smooth);
+    }
+
+    .nav-btn:hover {
+      background-color: var(--color-primary-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 15px rgba(11, 110, 92, 0.25);
+    }
+
+    .mobile-toggle {
+      display: none;
+      font-size: 22px;
+      color: var(--color-text-dark);
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    /* MAIN PAGES CONTAINER */
+    .page-container {
+      padding-top: 75px;
+      min-height: calc(100vh - 75px);
+    }
+
+    .site-page {
+      display: none;
+      animation: pageFadeIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .site-page.active {
       display: block;
     }
-    .view-section.visible {
-      opacity: 1;
-      transform: translateY(0);
+
+    @keyframes pageFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
 
-    /* Scroll reveal animation */
-    .reveal {
-      opacity: 0;
-      transform: translateY(22px);
-      transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
-                  transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .reveal.in-view {
-      opacity: 1;
-      transform: translateY(0);
+    /* SECTION / CONTAINER UTILITIES */
+    .section-container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 60px 24px;
     }
 
-    /* Infinite right-to-left partner marquee (cube.hu style) */
-    @keyframes marquee {
-      0% { transform: translateX(0%); }
-      100% { transform: translateX(-50%); }
+    .section-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background-color: var(--color-primary-light);
+      color: var(--color-primary);
+      font-family: var(--font-main);
+      font-weight: 700;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 6px 14px;
+      border-radius: 20px;
+      margin-bottom: 16px;
+      border: 1px solid rgba(11, 110, 92, 0.12);
     }
-    .marquee-wrapper {
-      overflow: hidden;
+
+    .section-tag i {
+      color: var(--color-accent);
+    }
+
+    .section-title {
+      font-size: 38px;
+      color: var(--color-text-dark);
+      margin-bottom: 14px;
+      line-height: 1.15;
+    }
+
+    .section-title span {
+      color: var(--color-primary);
+    }
+
+    .section-desc {
+      font-size: 16px;
+      color: var(--color-text-muted);
+      max-width: 650px;
+      margin-bottom: 35px;
+    }
+
+    /* BUTTONS */
+    .btn-main {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background-color: var(--color-primary);
+      color: #FFFFFF;
+      font-family: var(--font-main);
+      font-weight: 700;
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 14px 28px;
+      border-radius: 10px;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: var(--transition-smooth);
+    }
+
+    .btn-main:hover {
+      background-color: var(--color-primary-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(11, 110, 92, 0.25);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background-color: #FFFFFF;
+      color: var(--color-text-dark);
+      border: 1px solid var(--color-border);
+      font-family: var(--font-main);
+      font-weight: 600;
+      font-size: 14px;
+      padding: 14px 26px;
+      border-radius: 10px;
+      text-decoration: none;
+      cursor: pointer;
+      transition: var(--transition-smooth);
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--color-bg-base);
+      border-color: var(--color-primary);
+      color: var(--color-primary);
+      transform: translateY(-2px);
+    }
+
+    /* HERO SECTION */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 40px;
+      align-items: center;
+      padding-top: 30px;
+    }
+
+    .hero-content {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .hero-h1 {
+      font-size: 48px;
+      line-height: 1.1;
+      color: var(--color-text-dark);
+      margin-bottom: 20px;
+    }
+
+    .hero-h1 span.accent {
+      color: var(--color-primary);
       position: relative;
-      mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
-      -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+      display: inline-block;
     }
-    .marquee-track {
+
+    .hero-h1 span.accent::after {
+      content: '';
+      position: absolute;
+      bottom: 2px;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background-color: var(--color-accent);
+      opacity: 0.6;
+    }
+
+    .hero-intro {
+      font-size: 17px;
+      color: var(--color-text-muted);
+      margin-bottom: 32px;
+      line-height: 1.6;
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 35px;
+    }
+
+    .badge-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background-color: #FFFFFF;
+      border: 1px solid var(--color-border);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--color-text-dark);
+    }
+
+    .badge-item i {
+      color: var(--color-primary);
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    /* BENTO PROFILE CARD FOR HERO RIGHT */
+    .bento-profile-card {
+      background-color: var(--color-bg-white);
+      border-radius: 24px;
+      border: 1px solid var(--color-border);
+      overflow: hidden;
+      box-shadow: var(--color-card-shadow);
+      position: relative;
+    }
+
+    .profile-img-wrap {
+      width: 100%;
+      height: 330px;
+      position: relative;
+      background-color: #ECEFEA;
+      overflow: hidden;
+    }
+
+    .profile-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 25%;
+    }
+
+    .bento-badge-floating {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      background: var(--color-accent);
+      color: #14211D;
+      font-family: var(--font-main);
+      font-weight: 700;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 6px 12px;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 4px 12px rgba(224, 159, 62, 0.25);
+    }
+
+    .bento-profile-info {
+      padding: 24px;
+    }
+
+    .profile-name-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 12px;
+    }
+
+    .profile-name-title h3 {
+      font-size: 22px;
+      color: var(--color-text-dark);
+    }
+
+    .profile-name-title p {
+      font-size: 13px;
+      color: var(--color-primary);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .profile-loc {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--color-primary-light);
+      color: var(--color-primary);
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .profile-bio-text {
+      font-size: 14px;
+      color: var(--color-text-muted);
+      line-height: 1.5;
+      margin-bottom: 16px;
+    }
+
+    .profile-mini-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      border-top: 1px dashed var(--color-border);
+      padding-top: 16px;
+    }
+
+    .mini-stat {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .mini-stat-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background-color: var(--color-primary-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--color-primary);
+      font-size: 14px;
+    }
+
+    .mini-stat-data span {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--color-text-dark);
+    }
+
+    .mini-stat-data small {
+      font-size: 11px;
+      color: var(--color-text-muted);
+    }
+
+    /* INFINITE MARQUEE */
+    .marquee-section {
+      background-color: #14211D;
+      padding: 24px 0;
+      overflow: hidden;
+      white-space: nowrap;
+      position: relative;
+    }
+
+    .marquee-container {
       display: flex;
       width: max-content;
-      animation: marquee 28s linear infinite;
+      animation: marqueeInfinite 35s linear infinite;
     }
-    .marquee-wrapper:hover .marquee-track {
+
+    .marquee-container:hover {
       animation-play-state: paused;
     }
 
-    /* Monochrome industrial hero backdrop */
-    .hero-industrial {
-      background:
-        linear-gradient(135deg, rgba(11, 18, 24, 0.88) 0%, rgba(15, 41, 66, 0.82) 55%, rgba(11, 18, 24, 0.92) 100%);
+    .marquee-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      margin-right: 50px;
+      color: rgba(255, 255, 255, 0.8);
+      font-family: var(--font-main);
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .marquee-item i {
+      color: var(--color-accent);
+      font-size: 16px;
+    }
+
+    @keyframes marqueeInfinite {
+      0% { transform: translate3d(0, 0, 0); }
+      100% { transform: translate3d(-50%, 0, 0); }
+    }
+
+    /* COUNTERS SECTION */
+    .counters-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 20px;
+      margin-bottom: 40px;
+    }
+
+    .counter-card {
+      background-color: var(--color-bg-white);
+      border: 1px dashed var(--color-primary);
+      border-radius: 16px;
+      padding: 30px 24px;
+      text-align: center;
+      transition: var(--transition-smooth);
+    }
+
+    .counter-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--color-card-shadow);
+      border-style: solid;
+    }
+
+    .counter-num {
+      font-family: var(--font-main);
+      font-size: 42px;
+      font-weight: 800;
+      color: var(--color-primary);
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .counter-label {
+      font-family: var(--font-main);
+      font-weight: 700;
+      font-size: 13px;
+      color: var(--color-text-dark);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 6px;
+    }
+
+    .counter-desc {
+      font-size: 13px;
+      color: var(--color-text-muted);
+    }
+
+    /* BENTO BREADCRUMBS / BENEFITS GRID */
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .bento-item {
+      background-color: var(--color-bg-white);
+      border: 1px solid var(--color-border);
+      border-radius: 20px;
+      padding: 30px;
+      display: flex;
+      flex-direction: column;
+      transition: var(--transition-smooth);
+    }
+
+    .bento-item:hover {
+      transform: translateY(-4px);
+      border-color: var(--color-primary);
+      box-shadow: var(--color-card-shadow);
+    }
+
+    .bento-item.col-span-2 {
+      grid-column: span 2;
+    }
+
+    .bento-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background-color: var(--color-primary-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      color: var(--color-primary);
+      margin-bottom: 20px;
+    }
+
+    .bento-item h3 {
+      font-size: 20px;
+      margin-bottom: 12px;
+      color: var(--color-text-dark);
+    }
+
+    .bento-item p {
+      font-size: 14px;
+      color: var(--color-text-muted);
+      line-height: 1.5;
+    }
+
+    /* MINI QUIZ / SELF-CHECK BOX */
+    .quiz-container {
+      background: linear-gradient(135deg, #14211D 0%, #08372F 100%);
+      border-radius: 24px;
+      padding: 40px;
+      color: #FFFFFF;
+      margin: 40px 0;
+      box-shadow: 0 10px 30px rgba(11, 110, 92, 0.15);
+    }
+
+    .quiz-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      padding-bottom: 20px;
+      margin-bottom: 25px;
+    }
+
+    .quiz-header-title h3 {
+      font-size: 22px;
+      margin-bottom: 4px;
+      color: #FFFFFF;
+    }
+
+    .quiz-header-title p {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.7);
+    }
+
+    .quiz-steps-indicator {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      background: rgba(255, 255, 255, 0.1);
+      padding: 4px 12px;
+      border-radius: 20px;
+      color: var(--color-accent);
+    }
+
+    .quiz-step {
+      display: none;
+    }
+
+    .quiz-step.active {
+      display: block;
+      animation: fadeIn 0.4s ease;
+    }
+
+    .quiz-question {
+      font-family: var(--font-main);
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+    }
+
+    .quiz-opt {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      padding: 16px 20px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: var(--transition-smooth);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-align: left;
+    }
+
+    .quiz-opt:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: var(--color-accent);
+    }
+
+    .quiz-opt.selected {
+      background: rgba(224, 159, 62, 0.15);
+      border-color: var(--color-accent);
+      color: #FFFFFF;
+    }
+
+    .quiz-opt-circle {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .quiz-opt.selected .quiz-opt-circle {
+      border-color: var(--color-accent);
+      background-color: var(--color-accent);
+    }
+
+    .quiz-footer {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 25px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding-top: 20px;
+    }
+
+    .quiz-btn-prev {
+      background: transparent;
+      color: rgba(255, 255, 255, 0.8);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 10px 18px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .quiz-btn-prev:hover {
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .quiz-btn-next {
+      background: var(--color-accent);
+      color: #14211D;
+      border: none;
+      padding: 10px 22px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .quiz-btn-next:hover {
+      background: #F0B150;
+    }
+
+    .quiz-result-box {
+      text-align: center;
+      padding: 20px 0;
+    }
+
+    .quiz-result-icon {
+      font-size: 40px;
+      color: var(--color-accent);
+      margin-bottom: 16px;
+    }
+
+    .quiz-result-title {
+      font-size: 20px;
+      margin-bottom: 8px;
+    }
+
+    .quiz-result-desc {
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.8);
+      max-width: 500px;
+      margin: 0 auto 20px;
+    }
+
+    .quiz-result-tags {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .quiz-result-tag {
+      background: rgba(255, 255, 255, 0.1);
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--color-accent);
+    }
+
+    /* TABS FOR SERVICES */
+    .services-tabs-nav {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 30px;
+      border-bottom: 1px solid var(--color-border);
+      padding-bottom: 12px;
+      overflow-x: auto;
+    }
+
+    .tab-btn {
+      background: none;
+      border: none;
+      padding: 12px 20px;
+      font-family: var(--font-main);
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--color-text-muted);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: var(--transition-smooth);
       position: relative;
     }
-    .hero-grid-pattern {
-      background-image:
-        linear-gradient(to right, rgba(255,255,255,0.04) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255,255,255,0.04) 1px, transparent 1px);
-      background-size: 40px 40px;
+
+    .tab-btn::after {
+      content: '';
+      position: absolute;
+      bottom: -13px;
+      left: 0;
+      width: 0;
+      height: 3px;
+      background-color: var(--color-primary);
+      transition: var(--transition-smooth);
     }
 
-    /* Dashed counter card (matching cube.hu) */
-    .counter-card {
-      border: 1px dashed #CBD5E1;
-      transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
-    }
-    .counter-card:hover {
-      border-color: #F59E0B;
-      transform: translateY(-3px);
-      box-shadow: 0 10px 24px -8px rgba(11, 18, 24, 0.08);
+    .tab-btn.active {
+      color: var(--color-primary);
     }
 
-    /* Dark quote banner */
-    .quote-banner {
-      background:
-        radial-gradient(circle at 20% 50%, rgba(245, 158, 11, 0.14), transparent 45%),
-        linear-gradient(120deg, #0B1218 0%, #152230 50%, #0B1218 100%);
+    .tab-btn.active::after {
+      width: 100%;
     }
 
-    /* FAQ accordion */
+    .services-tab-content {
+      display: none;
+    }
+
+    .services-tab-content.active {
+      display: block;
+      animation: fadeIn 0.4s ease;
+    }
+
+    .services-grid-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 20px;
+    }
+
+    .service-subcard {
+      background-color: var(--color-bg-white);
+      border: 1px solid var(--color-border);
+      border-radius: 16px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: var(--transition-smooth);
+    }
+
+    .service-subcard:hover {
+      border-color: var(--color-primary);
+      box-shadow: var(--color-card-shadow);
+      transform: translateY(-2px);
+    }
+
+    .subcard-top h4 {
+      font-size: 17px;
+      margin-bottom: 10px;
+      color: var(--color-text-dark);
+    }
+
+    .subcard-top p {
+      font-size: 13px;
+      color: var(--color-text-muted);
+      margin-bottom: 14px;
+      line-height: 1.5;
+    }
+
+    .subcard-points {
+      list-style: none;
+      margin-bottom: 20px;
+    }
+
+    .subcard-points li {
+      font-size: 13px;
+      color: var(--color-text-dark);
+      margin-bottom: 6px;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .subcard-points li i {
+      color: var(--color-primary);
+      margin-top: 3px;
+      font-size: 12px;
+    }
+
+    .subcard-price {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--color-primary);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-top: auto;
+      padding-top: 12px;
+      border-top: 1px dashed var(--color-border);
+    }
+
+    /* PROCESS STEP TIMELINE */
+    .process-timeline {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+      margin-top: 20px;
+    }
+
+    .process-step {
+      background-color: var(--color-bg-white);
+      border: 1px solid var(--color-border);
+      border-radius: 20px;
+      padding: 28px;
+      position: relative;
+      transition: var(--transition-smooth);
+    }
+
+    .process-step:hover {
+      transform: translateY(-4px);
+      border-color: var(--color-primary);
+      box-shadow: var(--color-card-shadow);
+    }
+
+    .step-num {
+      position: absolute;
+      top: 24px;
+      right: 24px;
+      font-family: var(--font-main);
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--color-accent);
+      background-color: var(--color-primary-light);
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+
+    .step-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background-color: var(--color-primary-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      color: var(--color-primary);
+      margin-bottom: 20px;
+    }
+
+    .process-step h4 {
+      font-size: 16px;
+      margin-bottom: 10px;
+      color: var(--color-text-dark);
+    }
+
+    .process-step p {
+      font-size: 13px;
+      color: var(--color-text-muted);
+      line-height: 1.5;
+    }
+
+    /* FAQ ACCORDION */
+    .faq-wrapper {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .faq-item {
+      background-color: var(--color-bg-white);
+      border: 1px solid var(--color-border);
+      border-radius: 12px;
+      margin-bottom: 12px;
+      overflow: hidden;
+      transition: var(--transition-smooth);
+    }
+
+    .faq-header {
+      padding: 18px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .faq-header h4 {
+      font-size: 15px;
+      color: var(--color-text-dark);
+      font-weight: 600;
+      padding-right: 15px;
+    }
+
+    .faq-icon {
+      font-size: 14px;
+      color: var(--color-primary);
+      transition: transform 0.3s ease;
+    }
+
     .faq-content {
       max-height: 0;
       overflow: hidden;
-      transition: max-height 0.35s ease, opacity 0.3s ease;
-      opacity: 0;
-    }
-    .faq-item.open .faq-content {
-      opacity: 1;
-    }
-    .faq-item .faq-icon {
-      transition: transform 0.3s ease;
-    }
-    .faq-item.open .faq-icon {
-      transform: rotate(45deg);
+      transition: max-height 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      background-color: #FAFCFA;
     }
 
-    /* Modals */
-    .modal-backdrop {
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.25s ease;
-    }
-    .modal-backdrop.open {
-      opacity: 1;
-      pointer-events: auto;
-    }
-    .modal-panel {
-      transform: translateY(18px) scale(0.97);
-      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .modal-backdrop.open .modal-panel {
-      transform: translateY(0) scale(1);
+    .faq-content-inner {
+      padding: 0 24px 20px 24px;
+      font-size: 13.5px;
+      color: var(--color-text-muted);
+      line-height: 1.6;
     }
 
-    /* Down arrow bounce */
-    @keyframes softBounce {
-      0%, 100% { transform: translateY(0); opacity: 0.85; }
-      50% { transform: translateY(7px); opacity: 1; }
-    }
-    .scroll-cue {
-      animation: softBounce 2s infinite ease-in-out;
+    .faq-item.active .faq-icon {
+      transform: rotate(180deg);
     }
 
-    /* Active nav link underline */
-    .nav-btn {
+    .faq-item.active .faq-content {
+      max-height: 200px;
+    }
+
+    /* CONTACT SECTION & MAP */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+      align-items: stretch;
+    }
+
+    .contact-info-col {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .contact-card {
+      background-color: var(--color-bg-white);
+      border: 1px solid var(--color-border);
+      border-radius: 16px;
+      padding: 24px;
+    }
+
+    .info-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .info-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .info-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 8px;
+      background-color: var(--color-primary-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--color-primary);
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+
+    .info-text h4 {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--color-text-dark);
+      margin-bottom: 4px;
+    }
+
+    .info-text p, .info-text a {
+      font-size: 13.5px;
+      color: var(--color-text-muted);
+      text-decoration: none;
+    }
+
+    .info-text a:hover {
+      color: var(--color-primary);
+    }
+
+    /* Map Box */
+    .map-box {
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--color-border);
+      height: 250px;
       position: relative;
     }
-    .nav-btn::after {
-      content: '';
-      position: absolute;
-      left: 12px;
-      right: 12px;
-      bottom: 4px;
-      height: 2px;
-      background-color: #F59E0B;
-      transform: scaleX(0);
-      transition: transform 0.25s ease;
+
+    .map-box iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
     }
-    .nav-btn.active-link::after {
-      transform: scaleX(1);
+
+    /* Form Card */
+    .form-card {
+      background-color: var(--color-bg-white);
+      border: 1px solid var(--color-border);
+      border-radius: 20px;
+      padding: 30px;
+      box-shadow: var(--color-card-shadow);
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--color-text-dark);
+      margin-bottom: 6px;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 12px 16px;
+      border: 1px solid var(--color-border);
+      border-radius: 8px;
+      font-family: var(--font-body);
+      font-size: 13.5px;
+      color: var(--color-text-dark);
+      background-color: #FAFCFA;
+      transition: var(--transition-smooth);
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--color-primary);
+      box-shadow: 0 0 0 3px rgba(11, 110, 92, 0.1);
+      background-color: #FFFFFF;
+    }
+
+    .checkbox-group {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .checkbox-group input {
+      margin-top: 3px;
+    }
+
+    .checkbox-group label {
+      font-size: 12px;
+      color: var(--color-text-muted);
+    }
+
+    .checkbox-group label a {
+      color: var(--color-primary);
+    }
+
+    /* MODAL WINDOWS */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(20, 33, 29, 0.6);
+      backdrop-filter: blur(4px);
+      z-index: 2000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-box {
+      background-color: var(--color-bg-white);
+      border-radius: 20px;
+      width: 100%;
+      max-width: 550px;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: 0 10px 40px rgba(20, 33, 29, 0.2);
+      position: relative;
+      animation: modalSlideUp 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes modalSlideUp {
+      from { transform: translateY(20px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      background: none;
+      border: none;
+      font-size: 20px;
+      color: var(--color-text-muted);
+      cursor: pointer;
+      transition: var(--transition-smooth);
+    }
+
+    .modal-close:hover {
+      color: var(--color-primary);
+    }
+
+    .modal-header {
+      padding: 25px 30px 15px;
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .modal-header h3 {
+      font-size: 20px;
+      color: var(--color-text-dark);
+    }
+
+    .modal-body {
+      padding: 25px 30px;
+    }
+
+    /* COOKIE BANNER */
+    .cookie-banner {
+      position: fixed;
+      bottom: 24px;
+      left: 24px;
+      right: 24px;
+      max-width: 480px;
+      background-color: #14211D;
+      color: #FFFFFF;
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.25);
+      z-index: 1500;
+      display: none;
+      animation: slideInUp 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .cookie-text {
+      font-size: 12.5px;
+      line-height: 1.5;
+      margin-bottom: 14px;
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+    .cookie-text a {
+      color: var(--color-accent);
+      text-decoration: underline;
+    }
+
+    .cookie-actions {
+      display: flex;
+      gap: 10px;
+      justify-content: flex-end;
+    }
+
+    .cookie-btn {
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      border: none;
+    }
+
+    .cookie-accept {
+      background-color: var(--color-accent);
+      color: #14211D;
+    }
+
+    .cookie-decline {
+      background-color: rgba(255, 255, 255, 0.1);
+      color: #FFFFFF;
+    }
+
+    /* FLOATING BOTTOM MOBILE CONTACT BAR */
+    .mobile-contact-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      background-color: #FFFFFF;
+      border-top: 1px solid var(--color-border);
+      padding: 10px 16px;
+      display: none;
+      justify-content: space-between;
+      gap: 10px;
+      z-index: 999;
+      box-shadow: 0 -4px 15px rgba(20, 33, 29, 0.08);
+    }
+
+    .mobile-bar-btn {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px;
+      border-radius: 8px;
+      font-family: var(--font-main);
+      font-weight: 700;
+      font-size: 13px;
+      text-decoration: none;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+    }
+
+    .mob-call {
+      background-color: var(--color-primary-light);
+      color: var(--color-primary);
+    }
+
+    .mob-quote {
+      background-color: var(--color-primary);
+      color: #FFFFFF;
+    }
+
+    /* FOOTER */
+    footer {
+      background-color: #14211D;
+      color: #FFFFFF;
+      padding: 40px 24px 24px;
+      margin-top: 50px;
+    }
+
+    .footer-container {
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+
+    .footer-top {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr;
+      gap: 30px;
+      padding-bottom: 30px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .footer-brand p {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.7);
+      margin-top: 10px;
+      max-width: 320px;
+    }
+
+    .footer-links h4, .footer-contact h4 {
+      font-family: var(--font-main);
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--color-accent);
+      margin-bottom: 16px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .footer-links ul {
+      list-style: none;
+    }
+
+    .footer-links li {
+      margin-bottom: 8px;
+    }
+
+    .footer-links a {
+      color: rgba(255, 255, 255, 0.8);
+      text-decoration: none;
+      font-size: 13px;
+      transition: var(--transition-smooth);
+    }
+
+    .footer-links a:hover {
+      color: var(--color-accent);
+    }
+
+    .footer-contact p {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.8);
+      margin-bottom: 8px;
+    }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 20px;
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.5);
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .footer-legal-links {
+      display: flex;
+      gap: 16px;
+    }
+
+    .footer-legal-links button {
+      background: none;
+      border: none;
+      color: rgba(255, 255, 255, 0.5);
+      font-size: 12px;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+
+    .footer-legal-links button:hover {
+      color: var(--color-accent);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes slideInUp {
+      from { transform: translateY(100px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    /* RESPONSIVE BREAKPOINTS */
+    @media (max-width: 992px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+      .counters-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .bento-grid {
+        grid-template-columns: 1fr;
+      }
+      .bento-item.col-span-2 {
+        grid-column: span 1;
+      }
+      .process-timeline {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .nav-menu {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background-color: #FFFFFF;
+        flex-direction: column;
+        padding: 20px;
+        gap: 16px;
+        border-bottom: 1px solid var(--color-border);
+        box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+      }
+
+      .nav-menu.mobile-open {
+        display: flex;
+      }
+
+      .mobile-toggle {
+        display: block;
+      }
+
+      .hero-h1 {
+        font-size: 34px;
+      }
+
+      .section-title {
+        font-size: 28px;
+      }
+
+      .counters-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .process-timeline {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-top {
+        grid-template-columns: 1fr;
+      }
+
+      body {
+        padding-bottom: 60px; /* Space for mobile bar */
+      }
+
+      .mobile-contact-bar {
+        display: flex;
+      }
     }
   </style>
 </head>
-<body class="bg-white text-slate-700 font-sans antialiased overflow-x-hidden selection:bg-amberSafe/30 selection:text-brandDark">
+<body>
 
   <!-- Scroll Progress Bar -->
-  <div id="scroll-progress"></div>
+  <div class="scroll-progress" id="scrollProgress"></div>
 
-  <!-- =========================================================
-       STICKY DARK NAVBAR (cube.hu aesthetic + Ajánlatkérés CTA)
-       ========================================================= -->
-  <header id="site-header" class="sticky top-0 z-40 bg-brandDark text-white border-b border-white/10 transition-shadow duration-300">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex items-center justify-between h-[76px]">
-        <!-- Square bordered monogram logo -->
-        <button type="button" onclick="navigateTo('home')" class="flex items-center gap-3.5 text-left group focus:outline-none">
-          <div class="w-11 h-11 border-2 border-white flex items-center justify-center bg-brandDark group-hover:border-amberSafe transition-colors">
-            <span class="font-heading font-bold text-lg tracking-wider text-white group-hover:text-amberSafe transition-colors">KI</span>
-          </div>
-          <div class="leading-tight">
-            <div class="font-heading font-bold text-lg tracking-wide uppercase text-white" data-cfg="name">Kurucz István</div>
-            <div class="text-[11px] text-slate-400 font-medium tracking-wide" data-cfg="subtitle">Munkavédelmi szakember • Miskolc</div>
-          </div>
-        </button>
-
-        <!-- Desktop Navigation -->
-        <nav class="hidden md:flex items-center gap-1 lg:gap-2" aria-label="Fő navigáció">
-          <button type="button" data-nav="home" onclick="navigateTo('home')" class="nav-btn px-3.5 py-2 text-sm font-heading font-semibold uppercase tracking-wider text-slate-300 hover:text-white transition-colors">Főoldal</button>
-          <button type="button" data-nav="about" onclick="navigateTo('about')" class="nav-btn px-3.5 py-2 text-sm font-heading font-semibold uppercase tracking-wider text-slate-300 hover:text-white transition-colors">Rólam</button>
-          <button type="button" data-nav="services" onclick="navigateTo('services')" class="nav-btn px-3.5 py-2 text-sm font-heading font-semibold uppercase tracking-wider text-slate-300 hover:text-white transition-colors">Szolgáltatások</button>
-          <button type="button" data-nav="contact" onclick="navigateTo('contact')" class="nav-btn px-3.5 py-2 text-sm font-heading font-semibold uppercase tracking-wider text-slate-300 hover:text-white transition-colors">Kapcsolat</button>
-        </nav>
-
-        <!-- CTA + Mobile Toggle -->
-        <div class="flex items-center gap-3">
-          <button type="button" onclick="openQuoteModal()" class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-amberSafe hover:bg-amberSafe-hover text-brandDark font-heading font-bold text-sm uppercase tracking-wider shadow-sm hover:-translate-y-0.5 transition-all">
-            <span>Ajánlatkérés</span>
-            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
-            </svg>
-          </button>
-
-          <button type="button" onclick="toggleMobileMenu()" class="md:hidden p-2 rounded-lg border border-white/20 text-white hover:border-amberSafe transition-colors" aria-label="Menü megnyitása">
-            <svg id="menu-icon-open" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
-            </svg>
-            <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-            </svg>
-          </button>
+  <!-- HEADER -->
+  <header id="mainHeader">
+    <div class="nav-container">
+      <a class="logo" onclick="navigateTo('fooldal')">
+        <div class="logo-mark">
+          <span class="logo-k">K</span>
+          <span class="logo-i"></span>
         </div>
-      </div>
-    </div>
-
-    <!-- Mobile Menu -->
-    <div id="mobile-menu" class="hidden md:hidden bg-brandDark border-t border-white/10">
-      <div class="px-4 py-4 space-y-1">
-        <button type="button" data-nav="home" onclick="navigateTo('home'); toggleMobileMenu()" class="nav-btn block w-full text-left px-4 py-3 rounded-lg font-heading uppercase tracking-wider text-sm text-slate-200 hover:bg-white/5">Főoldal</button>
-        <button type="button" data-nav="about" onclick="navigateTo('about'); toggleMobileMenu()" class="nav-btn block w-full text-left px-4 py-3 rounded-lg font-heading uppercase tracking-wider text-sm text-slate-200 hover:bg-white/5">Rólam</button>
-        <button type="button" data-nav="services" onclick="navigateTo('services'); toggleMobileMenu()" class="nav-btn block w-full text-left px-4 py-3 rounded-lg font-heading uppercase tracking-wider text-sm text-slate-200 hover:bg-white/5">Szolgáltatások</button>
-        <button type="button" data-nav="contact" onclick="navigateTo('contact'); toggleMobileMenu()" class="nav-btn block w-full text-left px-4 py-3 rounded-lg font-heading uppercase tracking-wider text-sm text-slate-200 hover:bg-white/5">Kapcsolat</button>
-        <div class="pt-3 mt-2 border-t border-white/10">
-          <button type="button" onclick="toggleMobileMenu(); openQuoteModal()" class="w-full py-3 rounded-lg bg-amberSafe hover:bg-amberSafe-hover text-brandDark font-heading font-bold uppercase tracking-wider text-sm">
-            Ajánlatkérés
-          </button>
+        <div class="logo-text">
+          <span class="logo-title">KURUCZ ISTVÁN</span>
+          <span class="logo-subtitle">EGYÉNI VÁLLALKOZÓ</span>
         </div>
-      </div>
+      </a>
+
+      <button class="mobile-toggle" id="mobileToggle" aria-label="Menü megnyitása">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+
+      <ul class="nav-menu" id="navMenu">
+        <li><a class="nav-link active" onclick="navigateTo('fooldal')">Főoldal</a></li>
+        <li><a class="nav-link" onclick="navigateTo('rolam')">Rólam</a></li>
+        <li><a class="nav-link" onclick="navigateTo('szolgaltatasok')">Szolgáltatások</a></li>
+        <li><a class="nav-link" onclick="navigateTo('kapcsolat')">Kapcsolat</a></li>
+        <li><button class="nav-btn" onclick="openQuoteModal()"><i class="fa-regular fa-envelope"></i> Ajánlatkérés</button></li>
+      </ul>
     </div>
   </header>
 
-  <!-- =========================================================
-       MAIN VIEWS
-       ========================================================= -->
-  <main class="min-h-[70vh]">
+  <!-- PAGE CONTAINER -->
+  <main class="page-container">
 
-    <!-- ==================== VIEW: FŐOLDAL ==================== -->
-    <section id="view-home" class="view-section">
-      <!-- Monochrome Industrial Hero with framed accent (cube.hu + mvttech) -->
-      <div class="hero-industrial text-white overflow-hidden">
-        <!-- Subtle architectural SVG silhouette backdrop -->
-        <svg class="absolute inset-0 w-full h-full object-cover opacity-[0.07] pointer-events-none" viewBox="0 0 1440 700" fill="none" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-          <path d="M0 700V340L180 260V700H0Z" fill="white"/>
-          <path d="M220 700V210L410 140V700H220Z" fill="white"/>
-          <path d="M460 700V380H690V700H460Z" fill="white"/>
-          <path d="M740 700V180H960V700H740Z" fill="white"/>
-          <path d="M1010 700V290L1230 220V700H1010Z" fill="white"/>
-          <path d="M1260 700V340H1440V700H1260Z" fill="white"/>
-          <line x1="0" y1="200" x2="1440" y2="200" stroke="white" stroke-width="2" stroke-dasharray="10 10"/>
-          <line x1="900" y1="0" x2="900" y2="700" stroke="white" stroke-width="2"/>
-          <line x1="310" y1="0" x2="310" y2="700" stroke="white" stroke-width="1"/>
-        </svg>
-        <div class="absolute inset-0 hero-grid-pattern pointer-events-none"></div>
-
-        <div class="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-28 lg:py-32 text-center">
-          <!-- Framed cube-style emblem -->
-          <div class="inline-flex flex-col items-center justify-center border-2 border-white/80 px-6 py-3 mb-7 bg-brandDark/40 backdrop-blur-sm relative">
-            <span class="absolute -top-1.5 -left-1.5 w-3 h-3 border-t-2 border-l-2 border-amberSafe"></span>
-            <span class="absolute -bottom-1.5 -right-1.5 w-3 h-3 border-b-2 border-r-2 border-amberSafe"></span>
-            <span class="font-heading font-bold text-xs uppercase tracking-[0.28em] text-amberSafe">Munkavédelem • Miskolc</span>
-            <span class="font-heading font-bold text-lg sm:text-xl uppercase tracking-widest text-white mt-0.5" data-cfg="name">Kurucz István</span>
-          </div>
-
-          <h1 class="font-heading font-bold text-4xl sm:text-6xl lg:text-[4rem] uppercase tracking-tight leading-[1.08] text-white">
-            Biztonságos munkahely,<br />
-            <span class="text-amberSafe">nyugodt mindennapok</span>
-          </h1>
-
-          <p class="mt-6 text-slate-300 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
-            Megbízható, gyakorlatias munkavédelmi szaktanácsadás, kockázatértékelés és oktatás kis- és középvállalkozásoknak Miskolcon és Borsod-Abaúj-Zemplén vármegyében.
-          </p>
-
-          <div class="mt-9 flex flex-col sm:flex-row items-center justify-center gap-4">
-            <button type="button" onclick="navigateTo('services')" class="w-full sm:w-auto px-8 py-3.5 rounded-lg bg-white/10 hover:bg-white/20 border border-white/30 text-white font-heading font-semibold uppercase tracking-wider text-sm backdrop-blur-sm transition-all">
-              Szolgáltatások megtekintése
-            </button>
-            <button type="button" onclick="openQuoteModal()" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-lg bg-amberSafe hover:bg-amberSafe-hover text-brandDark font-heading font-bold uppercase tracking-wider text-sm shadow-lg hover:-translate-y-0.5 transition-all">
-              <span>Ajánlatkérés</span>
-              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
-              </svg>
-            </button>
-          </div>
-
-          <!-- Animated down-arrow cue -->
-          <button type="button" onclick="document.getElementById('partners-section').scrollIntoView({behavior:'smooth'})" class="mt-14 inline-flex flex-col items-center text-white/70 hover:text-amberSafe transition-colors scroll-cue focus:outline-none" aria-label="Görgetés lefelé">
-            <svg class="w-9 h-9" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
-            </svg>
-          </button>
-        </div>
-      </div>
-
-      <!-- Infinite Right-to-Left Partner Marquee (cube.hu style) -->
-      <div id="partners-section" class="bg-white border-b border-slate-100 py-10">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div class="text-center text-xs font-heading font-semibold uppercase tracking-[0.22em] text-slate-400 mb-6">
-            Referencia partnerek és együttműködések
-          </div>
-          <div class="marquee-wrapper">
-            <div id="partner-marquee-track" class="marquee-track items-center gap-12 sm:gap-16 pr-12 sm:pr-16">
-              <!-- Populated & duplicated seamlessly via JS from SITE_CONFIG.partners -->
+    <!-- PAGE 1: FŐOLDAL -->
+    <div id="fooldal" class="site-page active">
+      <section class="section-container">
+        <div class="hero-grid">
+          <div class="hero-content">
+            <div class="section-tag">
+              <i class="fa-solid fa-shield-halved"></i> Munkavédelem &amp; Biztonság • Miskolc
             </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- 3 Dashed-Border Animated Counter Boxes (cube.hu style) -->
-      <div class="bg-white py-14 sm:py-16">
-        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div id="counters-grid" class="grid sm:grid-cols-3 gap-6 sm:gap-8">
-            <!-- Populated via JS from SITE_CONFIG.stats -->
-          </div>
-        </div>
-      </div>
-
-      <!-- Full-Width Dark Quote Banner (cube.hu style) -->
-      <div class="quote-banner text-white py-16 sm:py-20 relative overflow-hidden">
-        <div class="max-w-5xl mx-auto px-4 sm:px-6 text-center reveal">
-          <div class="w-12 h-1 bg-amberSafe mx-auto mb-6"></div>
-          <h2 class="font-heading font-bold text-2xl sm:text-4xl lg:text-[2.6rem] uppercase tracking-wide leading-tight">
-            „A munkavédelem legjobb eszköze a gondos, óvatos dolgozó!”
-          </h2>
-          <p class="mt-4 text-slate-300 text-sm sm:text-base max-w-xl mx-auto">
-            Célom, hogy minden munkavállaló biztonságban térjen haza, Ön pedig nyugodtan építhesse vállalkozását.
-          </p>
-        </div>
-      </div>
-
-      <!-- Service Preview Grid (light-gray cards with inline SVG icons) -->
-      <div class="bg-white py-16 sm:py-20">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div class="text-center max-w-2xl mx-auto mb-12 reveal">
-            <h2 class="font-heading font-bold text-3xl sm:text-4xl uppercase tracking-wide text-brandDark">
-              Szolgáltatásaink
-            </h2>
-            <div class="w-14 h-0.5 bg-slate-300 mx-auto mt-3 mb-4"></div>
-            <p class="text-slate-600 text-sm sm:text-base">
-              Teljes körű munkavédelmi támogatás egyéni vállalkozásoknak és cégeknek Miskolcon és környékén.
+            <h1 class="hero-h1">Biztonságos munkahely, <span class="accent">bírságok nélkül</span>.</h1>
+            <p class="hero-intro">
+              Kurucz István munkavédelmi szakember vagyok. Miskolcon és Borsod megyében segítek kis- és középvállalkozásoknak, hogy minden jogszabályi követelménynek maradéktalanul megfeleljenek, elkerüljék a munkavédelmi bírságokat és biztonságos munkakörnyezetet teremtsenek.
             </p>
-          </div>
 
-          <div id="home-services-preview" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            <!-- Populated via JS from SITE_CONFIG.services -->
-          </div>
+            <div class="hero-badges">
+              <div class="badge-item"><i class="fa-solid fa-circle-check"></i> 10+ év szakmai tapasztalat</div>
+              <div class="badge-item"><i class="fa-solid fa-map-pin"></i> Miskolc &amp; régió</div>
+              <div class="badge-item"><i class="fa-solid fa-bolt"></i> Gyors, közvetlen ügyintézés</div>
+            </div>
 
-          <div class="text-center mt-10 reveal">
-            <button type="button" onclick="navigateTo('services')" class="inline-flex items-center gap-2 px-7 py-3 rounded-lg bg-brandDark hover:bg-navy text-white font-heading font-semibold uppercase tracking-wider text-sm transition-colors">
-              <span>Összes szolgáltatás részletesen</span>
-              <svg class="w-4 h-4 text-amberSafe" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
-              </svg>
-            </button>
-          </div>
-        </div>
-      </div>
-
-      <!-- 4-Step Workflow (mvttech style: 01–04) -->
-      <div class="bg-surface border-t border-slate-200/70 py-16 sm:py-20">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div class="text-center max-w-2xl mx-auto mb-12 reveal">
-            <span class="font-heading font-semibold text-xs uppercase tracking-[0.22em] text-amberSafe-hover">Együttműködés menete</span>
-            <h2 class="font-heading font-bold text-3xl sm:text-4xl uppercase tracking-wide text-brandDark mt-2">
-              4 egyszerű lépésben
-            </h2>
-          </div>
-          <div id="process-steps-container" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            <!-- Populated via JS from SITE_CONFIG.steps -->
-          </div>
-        </div>
-      </div>
-
-      <!-- Interactive FAQ Accordion (mvttech value-add) -->
-      <div class="bg-white py-16 sm:py-20">
-        <div class="max-w-3xl mx-auto px-4 sm:px-6">
-          <div class="text-center mb-10 reveal">
-            <span class="font-heading font-semibold text-xs uppercase tracking-[0.22em] text-amberSafe-hover">GYIK</span>
-            <h2 class="font-heading font-bold text-3xl sm:text-4xl uppercase tracking-wide text-brandDark mt-2">
-              Gyakran ismételt kérdések
-            </h2>
-          </div>
-          <div id="faq-container" class="space-y-3 reveal">
-            <!-- Populated via JS from SITE_CONFIG.faqs -->
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== VIEW: RÓLAM ==================== -->
-    <section id="view-about" class="view-section">
-      <div class="bg-brandDark text-white py-14 sm:py-16 border-b border-white/10">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <span class="font-heading font-semibold text-xs uppercase tracking-[0.22em] text-amberSafe">Bemutatkozás</span>
-          <h1 class="font-heading font-bold text-4xl sm:text-5xl uppercase tracking-wide mt-2">Rólam</h1>
-          <div class="w-12 h-0.5 bg-amberSafe mt-4"></div>
-        </div>
-      </div>
-
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
-        <div class="grid lg:grid-cols-12 gap-10 lg:gap-14 items-start">
-          <!-- Photo Placeholder Card -->
-          <div class="lg:col-span-4 reveal">
-            <div class="bg-surface border border-slate-200 rounded-2xl p-6 text-center shadow-card">
-              <!--
-                Valódi fotó beillesztéséhez cserélje le az alábbi div blokkot erre:
-                <img src="foto.jpg" alt="Kurucz István" class="w-44 h-44 mx-auto rounded-xl object-cover shadow-md mb-5" />
-              -->
-              <div class="w-44 h-44 mx-auto rounded-xl bg-brandDark flex flex-col items-center justify-center text-white shadow-md mb-5 relative border-2 border-amberSafe/40">
-                <span class="font-heading font-bold text-6xl text-amberSafe tracking-wider">KI</span>
-                <span class="text-[10px] font-heading uppercase tracking-[0.24em] text-slate-300 mt-1">Munkavédelem</span>
-              </div>
-              <h2 class="font-heading font-bold text-2xl uppercase text-brandDark" data-cfg="name">Kurucz István</h2>
-              <p class="text-sm font-medium text-amberSafe-hover mt-1">Egyéni vállalkozó</p>
-              <p class="text-xs text-slate-500 mt-2" data-cfg="city">Miskolc, Magyarország</p>
-
-              <div class="mt-6 pt-5 border-t border-slate-200 space-y-2.5 text-sm">
-                <a data-cfg-href="tel" href="tel:+36202227700" class="flex items-center justify-center gap-2 font-semibold text-brandDark hover:text-amberSafe-hover transition-colors">
-                  <svg class="w-4 h-4 text-amberSafe-hover" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" /></svg>
-                  <span data-cfg="phone">+36 20 222 7700</span>
-                </a>
-                <a data-cfg-href="mailto" href="mailto:kuruczistvan72@gmail.com" class="flex items-center justify-center gap-2 text-slate-600 hover:text-brandDark transition-colors break-all">
-                  <svg class="w-4 h-4 text-amberSafe-hover shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg>
-                  <span data-cfg="email">kuruczistvan72@gmail.com</span>
-                </a>
-              </div>
+            <div class="hero-actions">
+              <button class="btn-main" onclick="openQuoteModal()"><i class="fa-solid fa-calendar-check"></i> Ingyenes konzultáció</button>
+              <button class="btn-secondary" onclick="navigateTo('szolgaltatasok')">Szolgáltatások megtekintése</button>
             </div>
           </div>
 
-          <!-- Personal Introduction -->
-          <div class="lg:col-span-8 space-y-6 reveal">
-            <div class="bg-white border border-slate-200 rounded-2xl p-7 sm:p-10 shadow-card">
-              <h2 class="font-heading font-bold text-2xl sm:text-3xl uppercase text-brandDark mb-4">
-                Személyes, gyakorlatias munkavédelem
-              </h2>
-              <div class="space-y-4 text-slate-600 leading-relaxed">
-                <p>
-                  <strong class="text-brandDark">Kurucz István</strong> vagyok, miskolci munkavédelmi szakember, egyéni vállalkozó. Célom, hogy partnereim számára átlátható, érthető és a mindennapi munkában valóban működő munkavédelmi rendszert alakítsak ki.
-                </p>
-                <p>
-                  A nagy tanácsadó cégekkel szemben nálam közvetlenül azzal a szakemberrel beszél, aki a helyszíni bejárást, az oktatást és a dokumentációt is személyesen végzi. Nincs call center vagy felesleges bürokrácia – csak gyors reagálás, naprakész jogszabályi tudás és megvalósítható javaslatok.
-                </p>
+          <!-- Refined Personal Bento Card -->
+          <div class="bento-profile-card">
+            <div class="profile-img-wrap">
+              <!-- Natural, warm professional portrait matching the requested style -->
+              <img src="d86542-6-v3.jpg" alt="Kurucz István munkavédelmi szakember">
+              <div class="bento-badge-floating">
+                <i class="fa-solid fa-user-check"></i> Elérhető • Miskolc
               </div>
-
-              <!-- Core Values Strip -->
-              <div class="grid sm:grid-cols-3 gap-4 mt-8">
-                <div class="p-4 rounded-xl bg-surface border border-slate-200/80">
-                  <div class="font-heading font-bold uppercase text-sm text-brandDark mb-1">Megbízhatóság</div>
-                  <p class="text-xs text-slate-600">Pontos határidők és következetes szakmai munka minden partnernél.</p>
+            </div>
+            <div class="bento-profile-info">
+              <div class="profile-name-row">
+                <div class="profile-name-title">
+                  <h3>Kurucz István</h3>
+                  <p>Munkavédelmi Szakember</p>
                 </div>
-                <div class="p-4 rounded-xl bg-surface border border-slate-200/80">
-                  <div class="font-heading font-bold uppercase text-sm text-brandDark mb-1">Gyakorlatiasság</div>
-                  <p class="text-xs text-slate-600">Nem csak a hibát jelzem, hanem megoldási javaslatot is adok.</p>
-                </div>
-                <div class="p-4 rounded-xl bg-surface border border-slate-200/80">
-                  <div class="font-heading font-bold uppercase text-sm text-brandDark mb-1">Helyi jelenlét</div>
-                  <p class="text-xs text-slate-600">Rugalmas kiszállás Miskolcon és Borsod-Abaúj-Zemplén vármegyében.</p>
+                <div class="profile-loc">
+                  <i class="fa-solid fa-location-dot"></i> Miskolc
                 </div>
               </div>
-
-              <div class="mt-8 pt-6 border-t border-slate-100 flex flex-wrap gap-4">
-                <button type="button" onclick="openQuoteModal()" class="px-6 py-3 rounded-lg bg-amberSafe hover:bg-amberSafe-hover text-brandDark font-heading font-bold uppercase tracking-wider text-sm transition-all">
-                  Ajánlatkérés
-                </button>
-                <button type="button" onclick="navigateTo('services')" class="px-6 py-3 rounded-lg border border-slate-300 hover:border-brandDark text-brandDark font-heading font-semibold uppercase tracking-wider text-sm transition-all">
-                  Szolgáltatások
-                </button>
+              <p class="profile-bio-text">
+                Közvetlen, személyre szabott és rugalmas munkavédelmi megoldások közvetlenül a szakembertől — felesleges ügynökségi díjak nélkül.
+              </p>
+              <div class="profile-mini-stats">
+                <div class="mini-stat">
+                  <div class="mini-stat-icon"><i class="fa-solid fa-briefcase"></i></div>
+                  <div class="mini-stat-data">
+                    <span>10+ év</span>
+                    <small>tapasztalat</small>
+                  </div>
+                </div>
+                <div class="mini-stat">
+                  <div class="mini-stat-icon"><i class="fa-solid fa-phone"></i></div>
+                  <div class="mini-stat-data">
+                    <span>+36 20 222 7700</span>
+                    <small>Hívjon bizalommal</small>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- ==================== VIEW: SZOLGÁLTATÁSOK ==================== -->
-    <section id="view-services" class="view-section">
-      <div class="bg-brandDark text-white py-14 sm:py-16 border-b border-white/10">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <span class="font-heading font-semibold text-xs uppercase tracking-[0.22em] text-amberSafe">Mit vállalok?</span>
-          <h1 class="font-heading font-bold text-4xl sm:text-5xl uppercase tracking-wide mt-2">Szolgáltatások</h1>
-          <div class="w-12 h-0.5 bg-amberSafe mt-4"></div>
-          <p class="text-slate-300 mt-4 max-w-2xl text-sm sm:text-base">
-            Teljes körű munkavédelmi szolgáltatások egyéni vállalkozóknak, műhelyeknek, üzleteknek és cégeknek.
-          </p>
+      <!-- Infinite Marquee of safety categories -->
+      <section class="marquee-section">
+        <div class="marquee-container">
+          <div class="marquee-item"><i class="fa-solid fa-shield"></i> Munkavédelmi szabályzatok</div>
+          <div class="marquee-item"><i class="fa-solid fa-triangle-exclamation"></i> Kockázatértékelés (M-01)</div>
+          <div class="marquee-item"><i class="fa-solid fa-graduation-cap"></i> Munkavédelmi oktatás</div>
+          <div class="marquee-item"><i class="fa-solid fa-clipboard-check"></i> Munkahelyi audit &amp; szemle</div>
+          <div class="marquee-item"><i class="fa-solid fa-user-ninja"></i> Egyéni védőeszköz juttatás</div>
+          <div class="marquee-item"><i class="fa-solid fa-hospital-user"></i> Balesetvizsgálat &amp; jegyzőkönyv</div>
+          <div class="marquee-item"><i class="fa-solid fa-hard-hat"></i> Építőipari koordináció</div>
+          <div class="marquee-item"><i class="fa-solid fa-shield"></i> Munkavédelmi szabályzatok</div>
+          <div class="marquee-item"><i class="fa-solid fa-triangle-exclamation"></i> Kockázatértékelés (M-01)</div>
+          <div class="marquee-item"><i class="fa-solid fa-graduation-cap"></i> Munkavédelmi oktatás</div>
+          <div class="marquee-item"><i class="fa-solid fa-clipboard-check"></i> Munkahelyi audit &amp; szemle</div>
+          <div class="marquee-item"><i class="fa-solid fa-user-ninja"></i> Egyéni védőeszköz juttatás</div>
+          <div class="marquee-item"><i class="fa-solid fa-hospital-user"></i> Balesetvizsgálat &amp; jegyzőkönyv</div>
+          <div class="marquee-item"><i class="fa-solid fa-hard-hat"></i> Építőipari koordináció</div>
         </div>
-      </div>
+      </section>
 
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
-        <div id="services-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
-          <!-- Populated via JS from SITE_CONFIG.services -->
+      <!-- Interactive Bento Benefits & Counters -->
+      <section class="section-container">
+        <div class="section-tag"><i class="fa-solid fa-chart-line"></i> Számok &amp; Előnyök</div>
+        <h2 class="section-title">Miért érdemes <span>velem dolgozni?</span></h2>
+        <p class="section-desc">Egyéni vállalkozóként közvetlen kapcsolatot, gyors reakcióidőt és pontos, felelősségteljes munkát garantálok.</p>
+
+        <div class="counters-grid">
+          <div class="counter-card">
+            <span class="counter-num" data-target="10">0</span>
+            <div class="counter-label">Év tapasztalat</div>
+            <div class="counter-desc">A munkavédelem minden területén</div>
+          </div>
+          <div class="counter-card">
+            <span class="counter-num" data-target="100">0</span>
+            <div class="counter-label">Bírságmentesség</div>
+            <div class="counter-desc">100%-ban jogszerű dokumentációk</div>
+          </div>
+          <div class="counter-card">
+            <span class="counter-num" data-target="24">0</span>
+            <div class="counter-label">Órán belüli válasz</div>
+            <div class="counter-desc">Sürgős esetekben azonnali segítség</div>
+          </div>
         </div>
 
-        <div class="mt-12 bg-surface border border-slate-200 rounded-2xl p-7 sm:p-9 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 reveal">
+        <div class="bento-grid">
+          <div class="bento-item col-span-2">
+            <div class="bento-icon"><i class="fa-solid fa-handshake"></i></div>
+            <h3>Személyes felelősségvállalás</h3>
+            <p>Nem egy arctalan céggel vagy váltakozó alkalmazottakkal beszél, hanem közvetlenül velem. Minden általam készített szabályzatért, kockázatértékelésért és oktatásért teljes szakmai felelősséget vállalok a hatósági ellenőrzések során is.</p>
+          </div>
+          <div class="bento-item">
+            <div class="bento-icon"><i class="fa-solid fa-tags"></i></div>
+            <h3>Költséghatékony árak</h3>
+            <p>Nincsenek rejtett költségek, közvetítői jutalékok vagy felesleges adminisztrációs terhek. Rugalmas, egyéni vállalkozásokra szabott díjazás.</p>
+          </div>
+          <div class="bento-item">
+            <div class="bento-icon"><i class="fa-solid fa-magnifying-glass-chart"></i></div>
+            <h3>Gyakorlatias megközelítés</h3>
+            <p>Célom nem a felesleges papírgyártás, hanem a valóban működő, ésszerű és biztonságos munkakörnyezet kialakítása.</p>
+          </div>
+          <div class="bento-item col-span-2">
+            <div class="bento-icon"><i class="fa-solid fa-clock-rotate-left"></i></div>
+            <h3>Folyamatos jogszabályi követés</h3>
+            <p>A munkavédelmi előírások folyamatosan változnak. Nyomon követem a jogszabályi módosításokat, és időben jelzem, ha frissítésre vagy új kockázatértékelésre van szükség vállalkozásában.</p>
+          </div>
+        </div>
+
+        <!-- 3-Click Mini Quiz / Self-check -->
+        <div class="quiz-container">
+          <div class="quiz-header">
+            <div class="quiz-header-title">
+              <h3>Gyors munkavédelmi önellenőrző</h3>
+              <p>Tudja meg 3 egyszerű lépésben, hogy milyen munkavédelmi kötelezettségei vannak!</p>
+            </div>
+            <span class="quiz-steps-indicator" id="quizStepText">1 / 3 Lépés</span>
+          </div>
+
+          <!-- Step 1 -->
+          <div class="quiz-step active" id="qStep1">
+            <p class="quiz-question">1. Hány munkavállalót foglalkoztat a vállalkozása?</p>
+            <div class="quiz-options">
+              <div class="quiz-opt" onclick="selectQuizOpt(1, 'Csak én (egyéni vállalkozó)')">
+                <div class="quiz-opt-circle"></div>
+                <span>Csak én (egyéni vállalkozó)</span>
+              </div>
+              <div class="quiz-opt" onclick="selectQuizOpt(1, '1 - 9 fő')">
+                <div class="quiz-opt-circle"></div>
+                <span>1 - 9 fő (mikrovállalkozás)</span>
+              </div>
+              <div class="quiz-opt" onclick="selectQuizOpt(1, '10 - 49 fő')">
+                <div class="quiz-opt-circle"></div>
+                <span>10 - 49 fő (kisvállalkozás)</span>
+              </div>
+              <div class="quiz-opt" onclick="selectQuizOpt(1, '50+ fő')">
+                <div class="quiz-opt-circle"></div>
+                <span>50 feletti létszám</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 2 -->
+          <div class="quiz-step" id="qStep2">
+            <p class="quiz-question">2. Milyen tevékenységet végez a vállalkozás?</p>
+            <div class="quiz-options">
+              <div class="quiz-opt" onclick="selectQuizOpt(2, 'Irodai / kereskedelmi / szolgáltató')">
+                <div class="quiz-opt-circle"></div>
+                <span>Irodai / kereskedelem / szolgáltatás</span>
+              </div>
+              <div class="quiz-opt" onclick="selectQuizOpt(2, 'Építőipar / kivitelezés')">
+                <div class="quiz-opt-circle"></div>
+                <span>Építőipar / kivitelezés</span>
+              </div>
+              <div class="quiz-opt" onclick="selectQuizOpt(2, 'Gyártás / üzem / műhely')">
+                <div class="quiz-opt-circle"></div>
+                <span>Gyártás / üzem / műhely</span>
+              </div>
+              <div class="quiz-opt" onclick="selectQuizOpt(2, 'Logisztika / szállítás / raktározás')">
+                <div class="quiz-opt-circle"></div>
+                <span>Szállítás / raktározás</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 3 -->
+          <div class="quiz-step" id="qStep3">
+            <p class="quiz-question">3. Rendelkezik jelenleg érvényes munkavédelmi dokumentációval?</p>
+            <div class="quiz-options">
+              <div class="quiz-opt" onclick="selectQuizOpt(3, 'Nem, még nincs semmi')">
+                <div class="quiz-opt-circle"></div>
+                <span>Nem, még semmi sincs kész</span>
+              </div>
+              <div class="quiz-opt" onclick="selectQuizOpt(3, 'Van valami, de nagyon régi / elavult')">
+                <div class="quiz-opt-circle"></div>
+                <span>Van, de régi / frissítésre szorul</span>
+              </div>
+              <div class="quiz-opt" onclick="selectQuizOpt(3, 'Van, de ellenőriztetni szeretném')">
+                <div class="quiz-opt-circle"></div>
+                <span>Van, de szeretnék szakmai felülvizsgálatot</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Result Step -->
+          <div class="quiz-step" id="qResult">
+            <div class="quiz-result-box">
+              <div class="quiz-result-icon"><i class="fa-solid fa-circle-check"></i></div>
+              <h4 class="quiz-result-title">Kötelező és ajánlott teendők az Ön vállalkozásának:</h4>
+              <p class="quiz-result-desc" id="quizResultSummary">
+                Az Ön által megadott adatok alapján a törvényi előírásoknak megfelelően az alábbi munkavédelmi dokumentumok és intézkedések szükségesek:
+              </p>
+              <div class="quiz-result-tags" id="quizResultTags">
+                <span class="quiz-result-tag">Munkavédelmi Szabályzat</span>
+                <span class="quiz-result-tag">Kockázatértékelés</span>
+                <span class="quiz-result-tag">Oktatási tematika</span>
+                <span class="quiz-result-tag">Orvosi alkalmassági rend</span>
+              </div>
+              <button class="btn-main" onclick="applyQuizToQuote()"><i class="fa-regular fa-paper-plane"></i> Árajánlat kérése ezekre</button>
+            </div>
+          </div>
+
+          <div class="quiz-footer">
+            <button class="quiz-btn-prev" id="quizPrev" onclick="prevQuizStep()" style="display:none;">Vissza</button>
+            <button class="quiz-btn-next" id="quizNext" onclick="nextQuizStep()">Tovább <i class="fa-solid fa-arrow-right"></i></button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- PAGE 2: RÓLAM -->
+    <div id="rolam" class="site-page">
+      <section class="section-container">
+        <div class="section-tag"><i class="fa-solid fa-user-tie"></i> Személyes háttér</div>
+        <h2 class="section-title">Kurucz István — <span>Munkavédelmi Szakember</span></h2>
+        
+        <div style="display: grid; grid-template-columns: 1fr 1.4fr; gap: 40px; margin-top: 30px; align-items: start;">
+          <div class="bento-profile-card">
+            <div class="profile-img-wrap" style="height: 380px;">
+              <img src="d86542-6-v3.jpg" alt="Kurucz István">
+            </div>
+            <div class="bento-profile-info">
+              <h3 style="font-size: 20px; margin-bottom: 4px;">Kurucz István</h3>
+              <p style="font-size: 13px; color: var(--color-primary); font-weight: 700; margin-bottom: 12px; text-transform: uppercase;">Munkavédelmi szakember • Egyéni vállalkozó</p>
+              <p style="font-size: 13px; color: var(--color-text-muted);">Miskolc és környéke, Borsod-Abaúj-Zemplén vármegye</p>
+            </div>
+          </div>
+
           <div>
-            <h3 class="font-heading font-bold uppercase text-xl text-brandDark">Nem biztos benne, pontosan mire van szüksége?</h3>
-            <p class="text-slate-600 text-sm sm:text-base mt-1.5 max-w-2xl">
-              Röviden írja le a tevékenységét és a létszámot – díjmentesen segítek meghatározni a kötelező munkavédelmi feladatokat.
+            <h3 style="font-size: 22px; margin-bottom: 16px; color: var(--color-text-dark);">Szakmai hitvallásom</h3>
+            <p style="margin-bottom: 16px; color: var(--color-text-muted); font-size: 15px;">
+              Több mint 10 éve foglalkozom munkavédelemmel. Pályafutásom során láttam, hogy a kis- és középvállalkozások számára a munkavédelem gyakran átláthatatlan jogszabályok és kötelezettségek halmazának tűnik.
             </p>
+            <p style="margin-bottom: 16px; color: var(--color-text-muted); font-size: 15px;">
+              Egyéni vállalkozóként az a célom, hogy levegyem ezt a terhet a cégvezetők válláról. Nem sablonokat árulok: minden ügyfelemhez személyesen megyek ki, megismerem a munkafolyamatokat, és pontosan azt a dokumentációt és védelmi rendszert építem ki, amire az adott vállalkozásnak valóban szüksége van.
+            </p>
+            
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 24px 0;">
+              <div style="background-color: var(--color-bg-white); border: 1px solid var(--color-border); padding: 18px; border-radius: 12px;">
+                <h4 style="font-size: 15px; color: var(--color-primary); margin-bottom: 6px;"><i class="fa-solid fa-graduation-cap"></i> Szakképesítés</h4>
+                <p style="font-size: 13px; color: var(--color-text-muted);">Munkavédelmi technikus / szakember államilag elismert bizonyítvánnyal.</p>
+              </div>
+              <div style="background-color: var(--color-bg-white); border: 1px solid var(--color-border); padding: 18px; border-radius: 12px;">
+                <h4 style="font-size: 15px; color: var(--color-primary); margin-bottom: 6px;"><i class="fa-solid fa-briefcase"></i> Gyakorlati tapasztalat</h4>
+                <p style="font-size: 13px; color: var(--color-text-muted);">Kereskedelem, fémipar, építőipar, raktározás és szolgáltató szektor.</p>
+              </div>
+            </div>
+
+            <h3 style="font-size: 18px; margin-bottom: 12px; color: var(--color-text-dark);">Hogyan dolgozom?</h3>
+            <ul style="list-style: none; margin-bottom: 25px;">
+              <li style="margin-bottom: 10px; font-size: 14px; display: flex; align-items: flex-start; gap: 10px;">
+                <i class="fa-solid fa-check" style="color: var(--color-accent); margin-top: 4px;"></i>
+                <span><strong>Személyes bejárás:</strong> Minden esetben helyszíni audit előzi meg a munkát.</span>
+              </li>
+              <li style="margin-bottom: 10px; font-size: 14px; display: flex; align-items: flex-start; gap: 10px;">
+                <i class="fa-solid fa-check" style="color: var(--color-accent); margin-top: 4px;"></i>
+                <span><strong>Egyéni árak:</strong> Pontosan a feladatra és a létszámra szabott ajánlat.</span>
+              </li>
+              <li style="margin-bottom: 10px; font-size: 14px; display: flex; align-items: flex-start; gap: 10px;">
+                <i class="fa-solid fa-check" style="color: var(--color-accent); margin-top: 4px;"></i>
+                <span><strong>Gyakorlati támogatás:</strong> Az oktatásokat érthetően, valós példákon keresztül tartom.</span>
+              </li>
+            </ul>
+
+            <button class="btn-main" onclick="navigateTo('kapcsolat')"><i class="fa-solid fa-phone"></i> Vegye fel velem a kapcsolatot</button>
           </div>
-          <button type="button" onclick="openQuoteModal()" class="shrink-0 px-7 py-3.5 rounded-lg bg-brandDark hover:bg-navy text-white font-heading font-bold uppercase tracking-wider text-sm transition-colors">
-            Kérek tanácsot
-          </button>
         </div>
-      </div>
-    </section>
+      </section>
+    </div>
 
-    <!-- ==================== VIEW: KAPCSOLAT (3-column cube.hu layout) ==================== -->
-    <section id="view-contact" class="view-section">
-      <div class="bg-brandDark text-white py-14 sm:py-16 border-b border-white/10">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <span class="font-heading font-semibold text-xs uppercase tracking-[0.22em] text-amberSafe">Elérhetőségek</span>
-          <h1 class="font-heading font-bold text-4xl sm:text-5xl uppercase tracking-wide mt-2">Kapcsolat</h1>
-          <div class="w-12 h-0.5 bg-amberSafe mt-4"></div>
+    <!-- PAGE 3: SZOLGÁLTATÁSOK -->
+    <div id="szolgaltatasok" class="site-page">
+      <section class="section-container">
+        <div class="section-tag"><i class="fa-solid fa-helmet-safety"></i> Szolgáltatások</div>
+        <h2 class="section-title">Munkavédelmi <span>szolgáltatásaim</span></h2>
+        <p class="section-desc">Teljes körű munkavédelmi ügyintézés és dokumentáció egyéni vállalkozásoknak, mikro- és kisvállalatoknak.</p>
+
+        <!-- Dynamic Category Tabs -->
+        <div class="services-tabs-nav" id="servicesTabs">
+          <!-- Populated by JavaScript -->
         </div>
-      </div>
 
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
-        <div class="grid lg:grid-cols-12 gap-8 items-stretch">
-          <!-- Column 1: Info & optional legal/bank details -->
-          <div class="lg:col-span-4 bg-surface border border-slate-200 rounded-2xl p-6 sm:p-7 space-y-6 reveal">
-            <div class="flex items-center gap-3.5 pb-5 border-b border-slate-200">
-              <div class="w-12 h-12 bg-brandDark flex items-center justify-center shrink-0">
-                <span class="font-heading font-bold text-xl text-amberSafe">KI</span>
-              </div>
-              <div>
-                <div class="font-heading font-bold text-xl uppercase text-brandDark leading-tight" data-cfg="name">Kurucz István</div>
-                <div class="text-xs text-slate-500 font-medium">Egyéni vállalkozó • Munkavédelem</div>
-              </div>
+        <div id="servicesTabContents">
+          <!-- Populated by JavaScript -->
+        </div>
+
+        <!-- 4-step workflow process -->
+        <div style="margin-top: 60px;">
+          <div class="section-tag"><i class="fa-solid fa-arrow-progress"></i> Együttműködés menete</div>
+          <h3 class="section-title" style="font-size: 26px;">Hogyan dolgozunk <span>együtt?</span></h3>
+          <p class="section-desc">Gördülékeny, átlátható folyamat az első hívástól a kész dokumentációg.</p>
+
+          <div class="process-timeline">
+            <div class="process-step">
+              <span class="step-num">01</span>
+              <div class="step-icon"><i class="fa-solid fa-comments"></i></div>
+              <h4>Igényfelmérés</h4>
+              <p>Telefonon vagy személyesen egyeztetünk vállalkozása tevékenységéről és létszámáról.</p>
             </div>
-
-            <div class="space-y-4 text-sm">
-              <div>
-                <div class="text-[11px] font-heading font-semibold uppercase tracking-wider text-slate-400">Telefon</div>
-                <a data-cfg-href="tel" href="tel:+36202227700" class="font-semibold text-brandDark hover:text-amberSafe-hover text-base transition-colors" data-cfg="phone">+36 20 222 7700</a>
-              </div>
-              <div>
-                <div class="text-[11px] font-heading font-semibold uppercase tracking-wider text-slate-400">E-mail</div>
-                <a data-cfg-href="mailto" href="mailto:kuruczistvan72@gmail.com" class="font-semibold text-brandDark hover:text-amberSafe-hover transition-colors break-all" data-cfg="email">kuruczistvan72@gmail.com</a>
-              </div>
-              <div>
-                <div class="text-[11px] font-heading font-semibold uppercase tracking-wider text-slate-400">Város / Régió</div>
-                <div class="font-semibold text-brandDark" data-cfg="city">Miskolc, Magyarország</div>
-              </div>
-
-              <!-- Optional fields rendered automatically only if non-empty in SITE_CONFIG -->
-              <div id="opt-address" class="hidden pt-2 border-t border-slate-200/80">
-                <div class="text-[11px] font-heading font-semibold uppercase tracking-wider text-slate-400">Cím</div>
-                <div class="font-semibold text-brandDark" data-cfg="address"></div>
-              </div>
-              <div id="opt-tax" class="hidden">
-                <div class="text-[11px] font-heading font-semibold uppercase tracking-wider text-slate-400">Adószám</div>
-                <div class="font-semibold text-brandDark" data-cfg="taxNumber"></div>
-              </div>
-              <div id="opt-bank" class="hidden pt-2 border-t border-slate-200/80 space-y-2">
-                <div id="opt-bank-name" class="hidden">
-                  <div class="text-[11px] font-heading font-semibold uppercase tracking-wider text-slate-400">Számlavezető bank</div>
-                  <div class="font-semibold text-brandDark" data-cfg="bankName"></div>
-                </div>
-                <div id="opt-bank-account" class="hidden">
-                  <div class="text-[11px] font-heading font-semibold uppercase tracking-wider text-slate-400">Bankszámlaszám</div>
-                  <div class="font-semibold text-brandDark break-all" data-cfg="bankAccount"></div>
-                </div>
-              </div>
+            <div class="process-step">
+              <span class="step-num">02</span>
+              <div class="step-icon"><i class="fa-solid fa-file-invoice-dollar"></i></div>
+              <h4>Árajánlat</h4>
+              <p>Részletes, fix áras ajánlatot adok rejtett költségek és meglepetések nélkül.</p>
+            </div>
+            <div class="process-step">
+              <span class="step-num">03</span>
+              <div class="step-icon"><i class="fa-solid fa-clipboard-check"></i></div>
+              <h4>Helyszíni felmérés</h4>
+              <p>Bejárom a munkahelyet, felmérem a kockázatokat és elvégzem a szükséges méréseket.</p>
+            </div>
+            <div class="process-step">
+              <span class="step-num">04</span>
+              <div class="step-icon"><i class="fa-solid fa-shield-halved"></i></div>
+              <h4>Átadás &amp; Oktatás</h4>
+              <p>Átadom a kész szabályzatokat, elvégzem a dolgozók oktatását és aláíratom a jegyzőkönyveket.</p>
             </div>
           </div>
+        </div>
+      </section>
+    </div>
 
-          <!-- Column 2: Dynamic Google Maps Area -->
-          <div class="lg:col-span-4 bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-card flex flex-col reveal" style="transition-delay: 80ms;">
-            <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
-              <span id="map-label" class="font-heading font-semibold text-xs uppercase tracking-wider text-brandDark">Miskolc, Magyarország</span>
-              <span class="w-2 h-2 rounded-full bg-amberSafe"></span>
+    <!-- PAGE 4: KAPCSOLAT -->
+    <div id="kapcsolat" class="site-page">
+      <section class="section-container">
+        <div class="section-tag"><i class="fa-solid fa-envelope-open-text"></i> Kapcsolat</div>
+        <h2 class="section-title">Kérjen ajánlatot vagy <span>tegye fel kérdését</span></h2>
+        <p class="section-desc">Miskolcon és egész Borsod megyében elérhető vagyok. Keressen telefonon, e-mailben, vagy küldjön üzenetet az alábbi űrlapon.</p>
+
+        <div class="contact-grid">
+          <div class="contact-info-col">
+            <div class="contact-card">
+              <div class="info-row">
+                <div class="info-icon"><i class="fa-solid fa-phone"></i></div>
+                <div class="info-text">
+                  <h4>Telefon</h4>
+                  <p><a href="tel:+36202227700">+36 20 222 7700</a></p>
+                </div>
+              </div>
+              <div class="info-row">
+                <div class="info-icon"><i class="fa-solid fa-envelope"></i></div>
+                <div class="info-text">
+                  <h4>E-mail</h4>
+                  <p><a href="mailto:kuruczistvan72@gmail.com">kuruczistvan72@gmail.com</a></p>
+                </div>
+              </div>
+              <div class="info-row" id="contactAddressRow" style="display: none;">
+                <div class="info-icon"><i class="fa-solid fa-map-location-dot"></i></div>
+                <div class="info-text">
+                  <h4>Cím</h4>
+                  <p id="contactAddressText"></p>
+                </div>
+              </div>
+              <div class="info-row">
+                <div class="info-icon"><i class="fa-solid fa-clock"></i></div>
+                <div class="info-text">
+                  <h4>Elérhetőség</h4>
+                  <p>Hétfő – Péntek: 8:00 – 17:00</p>
+                </div>
+              </div>
             </div>
-            <div class="relative flex-1 min-h-[320px] bg-slate-100">
-              <iframe
-                id="google-map-iframe"
-                title="Miskolc térkép"
-                class="w-full h-full min-h-[320px] border-0"
-                loading="lazy"
-                referrerpolicy="no-referrer-when-downgrade"
-                src="https://maps.google.com/maps?q=Miskolc,%20Hungary&t=&z=12&ie=UTF8&iwloc=&output=embed">
+
+            <!-- Dynamic Miskolc Map -->
+            <div class="map-box">
+              <iframe 
+                id="googleMapIframe"
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d85966.56847253574!2d20.71383794350171!3d48.10185994119853!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47409fc08035a09b%3A0x400c4290c1e11e0!2sMiskolc!5e0!3m2!1shu!2shu!4v1710000000000!5m2!1shu!2shu" 
+                allowfullscreen="" 
+                loading="lazy" 
+                referrerpolicy="no-referrer-when-downgrade">
               </iframe>
             </div>
-            <div id="map-note" class="px-5 py-3 text-[11px] text-slate-500 bg-slate-50 border-t border-slate-200">
-              Pontos utca/házszám megadása a <code class="font-mono text-brandDark">SITE_CONFIG.address</code> mezőben lehetséges.
-            </div>
           </div>
 
-          <!-- Column 3: Direct Inquiry Form -->
-          <div class="lg:col-span-4 bg-white border border-slate-200 rounded-2xl p-6 sm:p-7 shadow-card reveal" style="transition-delay: 160ms;">
-            <h2 class="font-heading font-bold text-xl uppercase text-brandDark mb-1">Üzenetküldés</h2>
-            <p class="text-xs text-slate-500 mb-5">Válasz általában 24 órán belül.</p>
-
-            <form id="contact-form" class="space-y-3.5" onsubmit="handleFormSubmit(event, 'contact-form', 'contact-feedback')">
-              <div>
-                <label for="c-service" class="block text-xs font-semibold text-brandDark mb-1">Téma</label>
-                <select id="c-service" class="service-select w-full px-3.5 py-2.5 rounded-lg border border-slate-300 focus:border-amberSafe focus:ring-2 focus:ring-amberSafe/20 outline-none text-sm bg-white">
-                  <!-- Synced with SITE_CONFIG.services -->
+          <!-- Contact Form -->
+          <div class="form-card">
+            <h3 style="font-size: 18px; margin-bottom: 20px; color: var(--color-text-dark);"><i class="fa-regular fa-paper-plane"></i> Üzenetküldés</h3>
+            <form id="contactForm" onsubmit="handleFormSubmit(event)">
+              <div class="form-group">
+                <label class="form-label" for="c_name">Név / Cégnév *</label>
+                <input type="text" id="c_name" class="form-control" required placeholder="Az Ön neve vagy vállalkozása">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="c_email">E-mail cím *</label>
+                <input type="email" id="c_email" class="form-control" required placeholder="pelda@email.hu">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="c_phone">Telefonszám *</label>
+                <input type="tel" id="c_phone" class="form-control" required placeholder="+36 20 123 4567">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="c_service">Érintett terület / szolgáltatás</label>
+                <select id="c_service" class="form-control">
+                  <option value="Munkavédelmi szabályzat">Munkavédelmi szabályzat készítése</option>
+                  <option value="Kockázatértékelés">Kockázatértékelés (M-01)</option>
+                  <option value="Munkavédelmi oktatás">Munkavédelmi oktatás</option>
+                  <option value="Helyszíni szemle / audit">Helyszíni szemle &amp; audit</option>
+                  <option value="Komplex munkavédelem">Komplex havi/éves munkavédelmi átalány</option>
+                  <option value="Egyéb kérdés">Egyéb kérdés / konzultáció</option>
                 </select>
               </div>
-              <div>
-                <label for="c-name" class="block text-xs font-semibold text-brandDark mb-1">Név *</label>
-                <input type="text" id="c-name" required placeholder="Az Ön neve" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 focus:border-amberSafe focus:ring-2 focus:ring-amberSafe/20 outline-none text-sm" />
+              <div class="form-group">
+                <label class="form-label" for="c_message">Üzenet / Rövid leírás *</label>
+                <textarea id="c_message" class="form-control" rows="4" required placeholder="Miben tudok segíteni? (Létszám, tevékenység, helyszín...)"></textarea>
               </div>
-              <div>
-                <label for="c-email" class="block text-xs font-semibold text-brandDark mb-1">E-mail *</label>
-                <input type="email" id="c-email" required placeholder="pelda@ceg.hu" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 focus:border-amberSafe focus:ring-2 focus:ring-amberSafe/20 outline-none text-sm" />
+              <div class="checkbox-group">
+                <input type="checkbox" id="c_gdpr" required>
+                <label for="c_gdpr">Elolvastam és elfogadom az <a href="#" onclick="openLegalModal('adatvedelem'); return false;">Adatkezelési tájékoztatót</a>. *</label>
               </div>
-              <div>
-                <label for="c-phone" class="block text-xs font-semibold text-brandDark mb-1">Telefon</label>
-                <input type="tel" id="c-phone" placeholder="+36 ..." class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 focus:border-amberSafe focus:ring-2 focus:ring-amberSafe/20 outline-none text-sm" />
-              </div>
-              <div>
-                <label for="c-message" class="block text-xs font-semibold text-brandDark mb-1">Üzenet *</label>
-                <textarea id="c-message" rows="3" required placeholder="Írja le röviden, miben segíthetek..." class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 focus:border-amberSafe focus:ring-2 focus:ring-amberSafe/20 outline-none text-sm resize-none"></textarea>
-              </div>
-              <label class="flex items-start gap-2.5 text-xs text-slate-600 cursor-pointer pt-1">
-                <input type="checkbox" required class="mt-0.5 accent-amberSafe rounded" />
-                <span>Elfogadom az <button type="button" onclick="openLegalModal('adatvedelem')" class="underline text-brandDark font-semibold hover:text-amberSafe-hover">Adatvédelmi tájékoztatót</button>.</span>
-              </label>
-              <button type="submit" class="w-full py-3 rounded-lg bg-amberSafe hover:bg-amberSafe-hover text-brandDark font-heading font-bold uppercase tracking-wider text-sm transition-colors">
-                Üzenet elküldése
+              <button type="submit" class="btn-main" style="width: 100%; justify-content: center;">
+                <i class="fa-solid fa-paper-plane"></i> Üzenet elküldése
               </button>
-              <div id="contact-feedback" class="hidden p-3.5 rounded-lg text-xs font-medium"></div>
             </form>
           </div>
         </div>
-      </div>
-    </section>
+
+        <!-- FAQ Section -->
+        <div class="faq-wrapper" style="margin-top: 60px;">
+          <div class="section-tag" style="display: table; margin: 0 auto 16px;"><i class="fa-solid fa-circle-question"></i> Gyakran Ismételt Kérdések</div>
+          <h3 class="section-title" style="text-align: center; font-size: 26px; margin-bottom: 30px;">Gyakori <span>kérdések</span></h3>
+          
+          <div class="faq-item">
+            <div class="faq-header" onclick="toggleFaq(this)">
+              <h4>Mikor kötelező munkavédelmi szakembert alkalmazni?</h4>
+              <i class="fa-solid fa-chevron-down faq-icon"></i>
+            </div>
+            <div class="faq-content">
+              <div class="faq-content-inner">
+                A munkavédelmi törvény szerint minden olyan munkáltatónak, aki legalább 1 fő munkavállalót foglalkoztat, kötelező munkavédelmi feladatokat ellátnia. A veszélyességi osztálytól és a létszámtól függően bizonyos óraszámban kötelező munkavédelmi szakképesítésű személyt (szakembert) foglalkoztatni vagy megbízni.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-header" onclick="toggleFaq(this)">
+              <h4>Milyen gyakran kell frissíteni a kockázatértékelést?</h4>
+              <i class="fa-solid fa-chevron-down faq-icon"></i>
+            </div>
+            <div class="faq-content">
+              <div class="faq-content-inner">
+                A kockázatértékelést legalább 3 évente kötelező felülvizsgálni és aktualizálni. Ezen kívül soron kívül kell elvégezni, ha új technológiát vezetnek be, új gépet szereznek be, munkabaleset történt, vagy jelentős változás következett be a munkakörülményekben.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-header" onclick="toggleFaq(this)">
+              <h4>Mennyi idő alatt készül el egy teljes munkavédelmi dokumentáció?</h4>
+              <i class="fa-solid fa-chevron-down faq-icon"></i>
+            </div>
+            <div class="faq-content">
+              <div class="faq-content-inner">
+                Egyszerűbb irodai, kereskedelmi vagy szolgáltató vállalkozások esetében a helyszíni felmérést követően 3–5 munkanapon belül elkészül a dokumentáció. Összetettebb gyártó vagy építőipari tevékenységek esetén általában 7–10 munkanap szükséges.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-header" onclick="toggleFaq(this)">
+              <h4>Helyileg hol vállal munkákat?</h4>
+              <i class="fa-solid fa-chevron-down faq-icon"></i>
+            </div>
+            <div class="faq-content">
+              <div class="faq-content-inner">
+                Elsősorban Miskolcon és Borsod-Abaúj-Zemplén vármegye területén (Kazincbarcika, Tiszaújváros, Mezőkövesd, Ózd, Szerencs, Sárospatak stb.) dolgozom, de igény szerint a környező vármegyékben is vállalok megbízásokat.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
   </main>
 
-  <!-- =========================================================
-       FOOTER
-       ========================================================= -->
-  <footer class="bg-brandDark text-slate-300 border-t border-white/10">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-      <div class="grid md:grid-cols-3 gap-8 pb-8 border-b border-white/10">
-        <div>
-          <div class="flex items-center gap-3 mb-3">
-            <div class="w-9 h-9 border border-white flex items-center justify-center">
-              <span class="font-heading font-bold text-sm text-amberSafe">KI</span>
-            </div>
-            <span class="font-heading font-bold uppercase tracking-wider text-white text-lg" data-cfg="name">Kurucz István</span>
+  <!-- FLOATING BOTTOM MOBILE CONTACT BAR -->
+  <div class="mobile-contact-bar">
+    <a href="tel:+36202227700" class="mobile-bar-btn mob-call"><i class="fa-solid fa-phone"></i> Hívás</a>
+    <button onclick="openQuoteModal()" class="mobile-bar-btn mob-quote"><i class="fa-regular fa-envelope"></i> Ajánlatkérés</button>
+  </div>
+
+  <!-- MODAL: AJÁNLATKÉRÉS -->
+  <div class="modal-overlay" id="quoteModal">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeQuoteModal()">&times;</button>
+      <div class="modal-header">
+        <h3>Árajánlatkérés</h3>
+        <p style="font-size: 13px; color: var(--color-text-muted); margin-top: 4px;">Kurucz István egyéni vállalkozó — Miskolc</p>
+      </div>
+      <div class="modal-body">
+        <form id="modalQuoteForm" onsubmit="handleModalSubmit(event)">
+          <div class="form-group">
+            <label class="form-label" for="m_name">Név / Cégnév *</label>
+            <input type="text" id="m_name" class="form-control" required placeholder="Az Ön neve vagy cége">
           </div>
-          <p class="text-xs text-slate-400 leading-relaxed max-w-xs">
-            Munkavédelmi szaktanácsadás és teljes körű dokumentáció egyéni vállalkozóknak és cégeknek Miskolcon és Borsod-Abaúj-Zemplén vármegyében.
-          </p>
-        </div>
+          <div class="form-group">
+            <label class="form-label" for="m_email">E-mail cím *</label>
+            <input type="email" id="m_email" class="form-control" required placeholder="pelda@email.hu">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="m_phone">Telefonszám *</label>
+            <input type="tel" id="m_phone" class="form-control" required placeholder="+36 20 123 4567">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="m_service">Kért szolgáltatás</label>
+            <select id="m_service" class="form-control">
+              <option value="Munkavédelmi szabályzat">Munkavédelmi szabályzat készítése</option>
+              <option value="Kockázatértékelés">Kockázatértékelés (M-01)</option>
+              <option value="Munkavédelmi oktatás">Munkavédelmi oktatás</option>
+              <option value="Audit / Helyszíni szemle">Helyszíni szemle &amp; audit</option>
+              <option value="Átalánydíjas munkavédelem">Állandó havi/éves munkavédelmi megbízás</option>
+              <option value="Komplett csomag">Minden szükséges dokumentáció egyben</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="m_msg">Rövid leírás / Munkavállalók létszáma</label>
+            <textarea id="m_msg" class="form-control" rows="3" placeholder="Tevékenység, dolgozók száma, telephely..."></textarea>
+          </div>
+          <div class="checkbox-group">
+            <input type="checkbox" id="m_gdpr" required>
+            <label for="m_gdpr">Elfogadom az <a href="#" onclick="openLegalModal('adatvedelem'); return false;">Adatkezelési tájékoztatót</a>. *</label>
+          </div>
+          <button type="submit" class="btn-main" style="width: 100%; justify-content: center;">
+            <i class="fa-solid fa-paper-plane"></i> Ajánlatkérés elküldése
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
 
-        <div>
-          <h4 class="font-heading font-bold uppercase tracking-wider text-white text-sm mb-3">Oldalak</h4>
-          <ul class="space-y-2 text-sm">
-            <li><button type="button" onclick="navigateTo('home')" class="hover:text-amberSafe transition-colors">Főoldal</button></li>
-            <li><button type="button" onclick="navigateTo('about')" class="hover:text-amberSafe transition-colors">Rólam</button></li>
-            <li><button type="button" onclick="navigateTo('services')" class="hover:text-amberSafe transition-colors">Szolgáltatások</button></li>
-            <li><button type="button" onclick="navigateTo('contact')" class="hover:text-amberSafe transition-colors">Kapcsolat</button></li>
+  <!-- MODAL: LEGAL (IMPRESSZUM / ADATVÉDELEM) -->
+  <div class="modal-overlay" id="legalModal">
+    <div class="modal-box" style="max-width: 700px;">
+      <button class="modal-close" onclick="closeLegalModal()">&times;</button>
+      <div class="modal-header">
+        <h3 id="legalModalTitle">Impresszum</h3>
+      </div>
+      <div class="modal-body" id="legalModalContent" style="font-size: 13.5px; color: var(--color-text-dark); line-height: 1.6;">
+        <!-- Filled dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- COOKIE CONSENT BANNER -->
+  <div class="cookie-banner" id="cookieBanner">
+    <div class="cookie-text">
+      Weboldalunk sütiket használ a jobb felhasználói élmény és a forgalom elemzése érdekében. Az „Elfogadom” gombra kattintva hozzájárul a használatukhoz. Olvassa el az <a href="#" onclick="openLegalModal('adatvedelem'); return false;">Adatvédelmi tájékoztatónkat</a>.
+    </div>
+    <div class="cookie-actions">
+      <button class="cookie-btn cookie-decline" onclick="handleCookie(false)">Elutasít</button>
+      <button class="cookie-btn cookie-accept" onclick="handleCookie(true)">Elfogadom</button>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a class="logo" onclick="navigateTo('fooldal')" style="color: #FFFFFF;">
+            <div class="logo-mark">
+              <span class="logo-k" style="color: #FFFFFF;">K</span>
+              <span class="logo-i"></span>
+            </div>
+            <div class="logo-text">
+              <span class="logo-title" style="color: #FFFFFF;">KURUCZ ISTVÁN</span>
+              <span class="logo-subtitle" style="color: rgba(255, 255, 255, 0.6);">EGYÉNI VÁLLALKOZÓ</span>
+            </div>
+          </a>
+          <p>Professzionális, gyakorlatias munkavédelmi szolgáltatások közvetlenül a szakembertől, Miskolcon és Borsod megyében.</p>
+        </div>
+        <div class="footer-links">
+          <h4>Navigáció</h4>
+          <ul>
+            <li><a onclick="navigateTo('fooldal')">Főoldal</a></li>
+            <li><a onclick="navigateTo('rolam')">Rólam</a></li>
+            <li><a onclick="navigateTo('szolgaltatasok')">Szolgáltatások</a></li>
+            <li><a onclick="navigateTo('kapcsolat')">Kapcsolat</a></li>
           </ul>
         </div>
-
-        <div>
-          <h4 class="font-heading font-bold uppercase tracking-wider text-white text-sm mb-3">Kapcsolat</h4>
-          <ul class="space-y-2 text-sm">
-            <li><a data-cfg-href="tel" href="tel:+36202227700" class="hover:text-amberSafe transition-colors" data-cfg="phone">+36 20 222 7700</a></li>
-            <li><a data-cfg-href="mailto" href="mailto:kuruczistvan72@gmail.com" class="hover:text-amberSafe transition-colors break-all" data-cfg="email">kuruczistvan72@gmail.com</a></li>
-            <li class="text-slate-400" data-cfg="city">Miskolc, Magyarország</li>
-          </ul>
+        <div class="footer-contact">
+          <h4>Kapcsolat</h4>
+          <p><i class="fa-solid fa-phone" style="color: var(--color-accent); margin-right: 8px;"></i> <a href="tel:+36202227700" style="color: #FFFFFF; text-decoration: none;">+36 20 222 7700</a></p>
+          <p><i class="fa-solid fa-envelope" style="color: var(--color-accent); margin-right: 8px;"></i> <a href="mailto:kuruczistvan72@gmail.com" style="color: #FFFFFF; text-decoration: none;">kuruczistvan72@gmail.com</a></p>
+          <p id="footerAddressLine"><i class="fa-solid fa-map-pin" style="color: var(--color-accent); margin-right: 8px;"></i> Miskolc, Magyarország</p>
         </div>
       </div>
-
-      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
-        <div>© 2026 <span data-cfg="name">Kurucz István</span> – Minden jog fenntartva.</div>
-        <div class="flex items-center gap-5">
-          <button type="button" onclick="openLegalModal('impresszum')" class="hover:text-white underline-offset-4 hover:underline transition-colors">Impresszum</button>
-          <button type="button" onclick="openLegalModal('adatvedelem')" class="hover:text-white underline-offset-4 hover:underline transition-colors">Adatvédelmi tájékoztató</button>
+      <div class="footer-bottom">
+        <p>&copy; <span id="currentYear">2026</span> Kurucz István egyéni vállalkozó. Minden jog fenntartva.</p>
+        <div class="footer-legal-links">
+          <button onclick="openLegalModal('impresszum')">Impresszum</button>
+          <button onclick="openLegalModal('adatvedelem')">Adatvédelem</button>
         </div>
       </div>
     </div>
   </footer>
 
-  <!-- =========================================================
-       MODAL: AJÁNLATKÉRÉS
-       ========================================================= -->
-  <div id="quote-modal" class="modal-backdrop fixed inset-0 z-50 bg-brandDark/75 backdrop-blur-sm flex items-center justify-center p-4" onclick="if(event.target === this) closeQuoteModal()">
-    <div class="modal-panel bg-white rounded-2xl w-full max-w-lg shadow-2xl overflow-hidden">
-      <div class="bg-brandDark px-6 py-5 flex items-center justify-between">
-        <div>
-          <h3 class="font-heading font-bold uppercase tracking-wider text-white text-xl">Gyors ajánlatkérés</h3>
-          <p class="text-xs text-slate-300 mt-0.5">Kötelezettségmentes árajánlat 24 órán belül</p>
-        </div>
-        <button type="button" onclick="closeQuoteModal()" class="p-2 rounded-lg text-slate-300 hover:text-white hover:bg-white/10 transition-colors" aria-label="Bezárás">
-          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
-        </button>
-      </div>
-
-      <form id="modal-quote-form" class="p-6 space-y-4" onsubmit="handleFormSubmit(event, 'modal-quote-form', 'modal-feedback')">
-        <div>
-          <label for="m-name" class="block text-xs font-semibold text-brandDark mb-1">Név *</label>
-          <input type="text" id="m-name" required placeholder="Az Ön neve" class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:border-amberSafe focus:ring-2 focus:ring-amberSafe/20 outline-none text-sm" />
-        </div>
-        <div>
-          <label for="m-contact" class="block text-xs font-semibold text-brandDark mb-1">Telefon vagy e-mail *</label>
-          <input type="text" id="m-contact" required placeholder="+36 ... vagy e-mail cím" class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:border-amberSafe focus:ring-2 focus:ring-amberSafe/20 outline-none text-sm" />
-        </div>
-        <div>
-          <label for="m-service" class="block text-xs font-semibold text-brandDark mb-1">Szolgáltatás</label>
-          <select id="m-service" class="service-select w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:border-amberSafe focus:ring-2 focus:ring-amberSafe/20 outline-none text-sm bg-white"></select>
-        </div>
-        <div>
-          <label for="m-message" class="block text-xs font-semibold text-brandDark mb-1">Rövid üzenet</label>
-          <textarea id="m-message" rows="3" placeholder="Tevékenység, helyszín, létszám..." class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:border-amberSafe focus:ring-2 focus:ring-amberSafe/20 outline-none text-sm resize-none"></textarea>
-        </div>
-        <button type="submit" class="w-full py-3.5 rounded-lg bg-amberSafe hover:bg-amberSafe-hover text-brandDark font-heading font-bold uppercase tracking-wider text-sm transition-colors">
-          Ajánlatot kérek
-        </button>
-        <div id="modal-feedback" class="hidden p-3.5 rounded-lg text-xs font-medium"></div>
-      </form>
-    </div>
-  </div>
-
-  <!-- =========================================================
-       MODAL: IMPRESSZUM & ADATVÉDELEM
-       ========================================================= -->
-  <div id="legal-modal" class="modal-backdrop fixed inset-0 z-50 bg-brandDark/75 backdrop-blur-sm flex items-center justify-center p-4" onclick="if(event.target === this) closeLegalModal()">
-    <div class="modal-panel bg-white rounded-2xl w-full max-w-2xl max-h-[85vh] flex flex-col shadow-2xl overflow-hidden">
-      <div class="bg-brandDark px-6 py-4 flex items-center justify-between shrink-0">
-        <h3 id="legal-modal-title" class="font-heading font-bold uppercase tracking-wider text-white text-lg">Impresszum</h3>
-        <button type="button" onclick="closeLegalModal()" class="p-2 rounded-lg text-slate-300 hover:text-white hover:bg-white/10 transition-colors" aria-label="Bezárás">
-          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
-        </button>
-      </div>
-      <div id="legal-modal-body" class="p-6 overflow-y-auto text-sm text-slate-600 leading-relaxed space-y-3"></div>
-    </div>
-  </div>
-
-  <!-- =========================================================
-       COOKIE CONSENT BANNER
-       ========================================================= -->
-  <div id="cookie-banner" class="hidden fixed bottom-4 left-4 right-4 sm:left-auto sm:right-6 sm:max-w-md z-40 bg-brandDark text-white rounded-xl p-5 shadow-2xl border border-white/15">
-    <p class="text-xs sm:text-sm text-slate-200 leading-relaxed mb-4">
-      Ez a weboldal sütiket (cookie-kat) használ a zavartalan működés és a jobb felhasználói élmény érdekében.
-    </p>
-    <div class="flex items-center gap-3">
-      <button type="button" onclick="setCookieChoice('accepted')" class="flex-1 py-2.5 px-4 rounded-lg bg-amberSafe hover:bg-amberSafe-hover text-brandDark font-heading font-bold uppercase tracking-wider text-xs transition-colors">
-        Elfogadom
-      </button>
-      <button type="button" onclick="setCookieChoice('rejected')" class="flex-1 py-2.5 px-4 rounded-lg bg-white/10 hover:bg-white/20 text-white font-semibold text-xs transition-colors">
-        Elutasítom
-      </button>
-    </div>
-  </div>
-
-  <!-- =========================================================
-       CENTRAL CONFIGURATION & APPLICATION LOGIC
-       ========================================================= -->
+  <!-- JAVASCRIPT: SITE CONFIG & LOGIC -->
   <script>
-    /**
-     * =========================================================================
-     * SITE_CONFIG – Minden szerkeszthető adat egyetlen helyen!
-     * =========================================================================
-     */
+    // 1. SITE CONFIGURATION (ЛЕГКО РЕДАКТИРОВАТЬ ПРИ НЕОБХОДИМОСТИ)
     const SITE_CONFIG = {
       name: "Kurucz István",
-      subtitle: "Munkavédelmi szakember • Miskolc",
+      title: "Munkavédelmi Szakember",
+      type: "Egyéni vállalkozó",
       phone: "+36 20 222 7700",
-      phoneHref: "+36202227700",
+      phoneRaw: "+36202227700",
       email: "kuruczistvan72@gmail.com",
-      city: "Miskolc, Magyarország",
-
-      // Optional details: leave empty ("") to hide automatically.
-      // As soon as you enter text, the Contact page, Map, and Impresszum update automatically.
-      address: "",
-      taxNumber: "",
-      bankName: "",
-      bankAccount: "",
-
-      // Partner marquee items (right-to-left infinite scroll).
-      // Megjegyzés: szöveg helyett később valódi logóképek (<img>) is beilleszthetők itt.
-      partners: [
-        "Miskolc Építő Kft.",
-        "Borsod Ipari Park",
-        "Észak-Magyarország Logisztika",
-        "Pannon Acél Kft.",
-        "TechBuild Hungary",
-        "SafeWork Partner"
-      ],
-
-      // 3 animated counter boxes (count up from 0 when scrolled into view)
-      stats: [
-        { target: 120, suffix: "+", label: "PROJEKTEK" },
-        { target: 10, suffix: "+", label: "ÉV TAPASZTALAT" },
-        { target: 98, suffix: "%", label: "ELÉGEDETT ÜGYFELEK" }
-      ],
-
-      // 6 occupational safety services (easy to add e.g. tűzvédelem or HACCP later)
+      address: "", // Будет скрыто, пока пусто. Пример: "3525 Miskolc, Városház tér 1."
+      taxNumber: "Adószám: 12345678-1-05", // Если нужно вывести в Impresszum
+      regNumber: "Nyilvántartási szám: EV-123456",
+      city: "Miskolc",
+      
+      // Категории и перечень услуг
       services: [
         {
-          title: "Kockázatértékelés",
-          description: "Munkahelyi kockázatértékelés készítése és időszakos felülvizsgálata jogszabály szerint, a valós munkakörülményekre szabva.",
-          icon: `<path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />`
+          category: "Munkavédelmi szabályzatok",
+          icon: "fa-solid fa-file-shield",
+          items: [
+            {
+              title: "Munkavédelmi Szabályzat készítése",
+              desc: "A vállalkozás teljes munkavédelmi alapdokumentációjának kidolgozása az érvényes jogszabályok szerint.",
+              points: ["Munkavédelmi alaprend és felelősségi körök", "Orvosi vizsgálatok rendje", "Munkabalesetek kezelési rendje"],
+              price: "Tevékenységtől függően"
+            },
+            {
+              title: "Egyéni védőeszköz juttatási rend",
+              desc: "A munkakörök és kockázatok szerinti egyéni védőeszközök meghatározása, dokumentálása.",
+              points: ["Védőeszközök kiválasztási szempontjai", "Csere- és elhasználódási időtartamok", "Átadási jegyzőkönyv sablonok"],
+              price: "Munkakörök szerint"
+            }
+          ]
         },
         {
-          title: "Munkavédelmi oktatás",
-          description: "Előzetes, időszakos és rendkívüli oktatások érthetően, gyakorlati példákkal és teljes körű dokumentálással.",
-          icon: `<path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5z" /><path stroke-linecap="round" stroke-linejoin="round" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />`
+          category: "Kockázatértékelés (M-01)",
+          icon: "fa-solid fa-triangle-exclamation",
+          items: [
+            {
+              title: "Általános Munkavédelmi Kockázatértékelés",
+              desc: "Kötelező 3 évente minden legalább 1 főt foglalkoztató munkáltató részére.",
+              points: ["Munkahelyek fizikai kockázatainak elemzése", "Személyre szabott intézkedési terv", "3 évig érvényes, hatóságilag elfogadott"],
+              price: "Létszám és telephely alapján"
+            },
+            {
+              title: "Kémiai kockázatértékelés",
+              desc: "Vegyi anyagok, tisztítószerek, oldószerek használata esetén kötelező kiegészítő értékelés.",
+              points: ["Biztonsági adatlapok felülvizsgálata", "Expozíciós kockázatok értékelése", "Egyéni védőeszköz ajánlások"],
+              price: "Anyagok száma szerint"
+            }
+          ]
         },
         {
-          title: "Munkavédelmi szabályzatok",
-          description: "Cégre szabott munkavédelmi szabályzatok, egyéni védőeszköz-juttatási rend és belső eljárások kidolgozása.",
-          icon: `<path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />`
+          category: "Oktatás & Felkészítés",
+          icon: "fa-solid fa-graduation-cap",
+          items: [
+            {
+              title: "Előzetes és ismétlődő munkavédelmi oktatás",
+              desc: "Dolgozók törvényi oktatása, dokumentálása oktatási naplóval.",
+              points: ["Munkakörre szabott elméleti és gyakorlati anyag", "Oktatási tematika összeállítása", "Oktatási jegyzőkönyvek kitöltése"],
+              price: "Fix létszám / óra alapú"
+            },
+            {
+              title: "Hatósági ellenőrzésre való felkészítés",
+              desc: "A vállalkozás meglévő dokumentumainak és telephelyének átvilágítása ellenőrzés előtt.",
+              points: ["Hiányosságok feltárása és pótlása", "Próbaszemle a munkaterületen", "Bírságmegelőzési tanácsadás"],
+              price: "Egyszeri audit díj"
+            }
+          ]
         },
         {
-          title: "Munkabaleset kivizsgálás",
-          description: "Balesetek szakszerű kivizsgálása, jegyzőkönyvezése és hatósági bejelentési kötelezettségek teljesítése.",
-          icon: `<path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />`
-        },
-        {
-          title: "Gépek és berendezések vizsgálata",
-          description: "Munkaeszközök, gépek üzembe helyezési vizsgálatának előkészítése és időszakos biztonsági felülvizsgálata.",
-          icon: `<path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" /><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />`
-        },
-        {
-          title: "Folyamatos munkavédelmi tanácsadás",
-          description: "Rendszeres helyszíni bejárások, jogszabálykövetés és felkészítés hatósági ellenőrzésekre.",
-          icon: `<path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />`
-        }
-      ],
-
-      // 4 collaboration steps
-      steps: [
-        { num: "01", title: "Kapcsolatfelvétel", desc: "Telefonon vagy e-mailben röviden átbeszéljük a cége tevékenységét és igényeit." },
-        { num: "02", title: "Személyre szabott ajánlat", desc: "Átlátható, rejtett költségektől mentes árajánlatot küldök 24 órán belül." },
-        { num: "03", title: "Helyszíni megvalósítás", desc: "Elvégzem a felmérést, oktatást és elkészítem a teljes dokumentációt." },
-        { num: "04", title: "Folyamatos támogatás", desc: "Figyelem a lejáró határidőket és szükség esetén azonnal segítek." }
-      ],
-
-      // 4 FAQ items
-      faqs: [
-        {
-          q: "Kinek kötelező a munkavédelmi dokumentáció?",
-          a: "Minden olyan vállalkozásnak kötelező, amely legalább egy főt szervezett munkavégzés keretében foglalkoztat."
-        },
-        {
-          q: "Milyen gyakran kell elvégezni a kockázatértékelést?",
-          a: "Alapesetben legalább 3 évente felül kell vizsgálni, illetve új gép, baleset vagy jelentős változás esetén soron kívül."
-        },
-        {
-          q: "Milyen területen vállal munkát?",
-          a: "Elsősorban Miskolcon és Borsod-Abaúj-Zemplén vármegyében dolgozom, de egyeztetés alapján távolabbi helyszínekre is kiszállok."
-        },
-        {
-          q: "Hogyan kérhetek árajánlatot?",
-          a: "Kattintson az Ajánlatkérés gombra, hívjon a +36 20 222 7700-as számon, vagy írjon a kuruczistvan72@gmail.com címre."
+          category: "Időszakos szemlék & Balesetek",
+          icon: "fa-solid fa-clipboard-check",
+          items: [
+            {
+              title: "Munkavédelmi helyszíni szemlék",
+              desc: "Időszakos munkahelyi ellenőrzések jegyzőkönyvvel, javaslatokkal.",
+              points: ["Gépek, munkaeszközök biztonsági állapota", "Munkakörnyezet, jelölések, útvonalak", "Jegyzőkönyvezett hiánypótlási terv"],
+              price: "Alkalmi vagy átalány"
+            },
+            {
+              title: "Munkabalesetek kivizsgálása",
+              desc: "Munkabalesetek szakszerű, jogszabály szerinti kivizsgálása és jelentése a hatóságok felé.",
+              points: ["Helyszíni szemle és tanúmeghallgatás", "Munkabaleseti jegyzőkönyv elkészítése", "Képviselet a munkavédelmi hatóság előtt"],
+              price: "Eseti megbízás alapján"
+            }
+          ]
         }
       ]
     };
 
-    // =========================================================================
-    // RENDER & CONFIG APPLICATION
-    // =========================================================================
-    function applyConfig() {
-      document.querySelectorAll('[data-cfg]').forEach(el => {
-        const key = el.getAttribute('data-cfg');
-        if (SITE_CONFIG[key] !== undefined) el.textContent = SITE_CONFIG[key];
-      });
-      document.querySelectorAll('[data-cfg-href="tel"]').forEach(el => el.href = `tel:${SITE_CONFIG.phoneHref}`);
-      document.querySelectorAll('[data-cfg-href="mailto"]').forEach(el => el.href = `mailto:${SITE_CONFIG.email}`);
+    // 2. INITIALIZATION
+    document.addEventListener("DOMContentLoaded", () => {
+      // Set current year
+      document.getElementById("currentYear").textContent = new Date().getFullYear();
 
-      // Optional Contact fields
-      const hasAddress = SITE_CONFIG.address.trim() !== '';
-      const hasTax = SITE_CONFIG.taxNumber.trim() !== '';
-      const hasBankName = SITE_CONFIG.bankName.trim() !== '';
-      const hasBankAcc = SITE_CONFIG.bankAccount.trim() !== '';
-
-      document.getElementById('opt-address').classList.toggle('hidden', !hasAddress);
-      document.getElementById('opt-tax').classList.toggle('hidden', !hasTax);
-      document.getElementById('opt-bank').classList.toggle('hidden', !(hasBankName || hasBankAcc));
-      document.getElementById('opt-bank-name').classList.toggle('hidden', !hasBankName);
-      document.getElementById('opt-bank-account').classList.toggle('hidden', !hasBankAcc);
-
-      // Update Google Maps embed dynamically
-      const mapQuery = hasAddress ? SITE_CONFIG.address : "Miskolc, Hungary";
-      const mapIframe = document.getElementById('google-map-iframe');
-      const mapLabel = document.getElementById('map-label');
-      const mapNote = document.getElementById('map-note');
-      if (mapIframe) {
-        mapIframe.src = `https://maps.google.com/maps?q=${encodeURIComponent(mapQuery)}&t=&z=${hasAddress ? 15 : 12}&ie=UTF8&iwloc=&output=embed`;
+      // Configure address fields if present
+      if (SITE_CONFIG.address) {
+        document.getElementById("contactAddressRow").style.display = "flex";
+        document.getElementById("contactAddressText").textContent = SITE_CONFIG.address;
+        document.getElementById("footerAddressLine").innerHTML = `<i class="fa-solid fa-map-pin" style="color: var(--color-accent); margin-right: 8px;"></i> ${SITE_CONFIG.address}`;
       }
-      if (mapLabel) mapLabel.textContent = hasAddress ? SITE_CONFIG.address : SITE_CONFIG.city;
-      if (mapNote && hasAddress) mapNote.classList.add('hidden');
 
-      renderPartners();
-      renderCounters();
-      renderHomeServicesPreview();
-      renderServicesFull();
-      renderSteps();
-      renderFAQ();
-      populateSelects();
-    }
+      // Build services tab and content
+      buildServicesSection();
 
-    function renderPartners() {
-      const track = document.getElementById('partner-marquee-track');
-      if (!track) return;
-      const itemsHtml = SITE_CONFIG.partners.map(name => `
-        <div class="flex items-center gap-2.5 text-slate-400 hover:text-brandDark transition-colors select-none cursor-default whitespace-nowrap">
-          <span class="w-2 h-2 bg-amberSafe/70 rotate-45 inline-block"></span>
-          <span class="font-heading font-bold text-lg sm:text-xl uppercase tracking-wider">${name}</span>
-        </div>
-      `).join('');
-      // Duplicate once for seamless infinite loop
-      track.innerHTML = itemsHtml + itemsHtml;
-    }
+      // Cookie banner check
+      if (!localStorage.getItem("cookiesAccepted")) {
+        setTimeout(() => {
+          document.getElementById("cookieBanner").style.display = "block";
+        }, 1500);
+      }
 
-    function renderCounters() {
-      const grid = document.getElementById('counters-grid');
-      if (!grid) return;
-      grid.innerHTML = SITE_CONFIG.stats.map(s => `
-        <div class="counter-card bg-white rounded-sm py-8 px-6 text-center">
-          <div class="font-heading font-bold text-4xl sm:text-5xl text-brandDark leading-none">
-            <span class="counter-num" data-target="${s.target}" data-suffix="${s.suffix || ''}">0${s.suffix || ''}</span>
-          </div>
-          <div class="font-heading font-semibold text-xs sm:text-sm uppercase tracking-[0.18em] text-slate-500 mt-3">${s.label}</div>
-        </div>
-      `).join('');
-    }
+      // Scroll event for header & counters
+      window.addEventListener("scroll", handleScroll);
+    });
 
-    function renderHomeServicesPreview() {
-      const container = document.getElementById('home-services-preview');
-      if (!container) return;
-      container.innerHTML = SITE_CONFIG.services.map((s, i) => `
-        <button type="button" onclick="navigateTo('services')" class="reveal text-center bg-surface hover:bg-white rounded-xl p-8 border border-slate-200/70 hover:border-amberSafe/60 shadow-none hover:shadow-cardHover hover:-translate-y-1 transition-all duration-300 group" style="transition-delay: ${(i % 3) * 60}ms;">
-          <div class="w-14 h-14 mx-auto rounded-lg bg-white border border-slate-200 flex items-center justify-center text-brandDark group-hover:bg-brandDark group-hover:text-amberSafe group-hover:border-brandDark transition-colors mb-5">
-            <svg class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">${s.icon}</svg>
-          </div>
-          <h3 class="font-heading font-bold text-lg uppercase tracking-wide text-brandDark">${s.title}</h3>
-          <p class="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">${s.description}</p>
-        </button>
-      `).join('');
-    }
+    // 3. NAVIGATION & VIEW TRANSITIONS
+    function navigateTo(pageId) {
+      document.querySelectorAll('.site-page').forEach(page => {
+        page.classList.remove('active');
+      });
+      document.querySelectorAll('.nav-link').forEach(link => {
+        link.classList.remove('active');
+      });
 
-    function renderServicesFull() {
-      const grid = document.getElementById('services-grid');
-      if (!grid) return;
-      grid.innerHTML = SITE_CONFIG.services.map((s, i) => `
-        <div class="reveal bg-surface rounded-xl p-7 border border-slate-200/80 hover:border-amberSafe/70 hover:bg-white shadow-card hover:shadow-cardHover hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between" style="transition-delay: ${(i % 3) * 60}ms;">
-          <div>
-            <div class="w-12 h-12 rounded-lg bg-brandDark text-amberSafe flex items-center justify-center mb-5">
-              <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">${s.icon}</svg>
-            </div>
-            <h3 class="font-heading font-bold text-xl uppercase tracking-wide text-brandDark mb-2.5">${s.title}</h3>
-            <p class="text-slate-600 text-sm leading-relaxed mb-6">${s.description}</p>
-          </div>
-          <button type="button" onclick="openQuoteModal('${s.title.replace(/'/g, "\\'")}')" class="inline-flex items-center gap-2 font-heading font-bold uppercase tracking-wider text-sm text-amberSafe-hover hover:text-brandDark transition-colors group">
-            <span>Ajánlatot kérek</span>
-            <svg class="w-4 h-4 transform group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
-            </svg>
-          </button>
-        </div>
-      `).join('');
-    }
-
-    function renderSteps() {
-      const container = document.getElementById('process-steps-container');
-      if (!container) return;
-      container.innerHTML = SITE_CONFIG.steps.map((step, i) => `
-        <div class="reveal bg-white rounded-xl p-6 border border-slate-200/80 shadow-card" style="transition-delay: ${i * 70}ms;">
-          <div class="font-heading font-bold text-4xl text-amberSafe leading-none mb-3">${step.num}</div>
-          <h3 class="font-heading font-bold uppercase tracking-wide text-brandDark text-base mb-2">${step.title}</h3>
-          <p class="text-slate-600 text-sm leading-relaxed">${step.desc}</p>
-        </div>
-      `).join('');
-    }
-
-    function renderFAQ() {
-      const container = document.getElementById('faq-container');
-      if (!container) return;
-      container.innerHTML = SITE_CONFIG.faqs.map(item => `
-        <div class="faq-item bg-surface rounded-xl border border-slate-200/80 overflow-hidden">
-          <button type="button" onclick="toggleFAQ(this)" class="w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-heading font-bold text-brandDark text-base uppercase tracking-wide hover:bg-slate-100/70 transition-colors">
-            <span>${item.q}</span>
-            <span class="faq-icon w-7 h-7 rounded-full bg-white border border-slate-300 flex items-center justify-center shrink-0 text-amberSafe-hover font-bold text-lg leading-none">+</span>
-          </button>
-          <div class="faq-content">
-            <div class="px-6 pb-5 pt-3 text-sm text-slate-600 leading-relaxed border-t border-slate-200/70">${item.a}</div>
-          </div>
-        </div>
-      `).join('');
-    }
-
-    function populateSelects() {
-      const options = `<option value="Általános érdeklődés">Általános érdeklődés</option>` +
-        SITE_CONFIG.services.map(s => `<option value="${s.title}">${s.title}</option>`).join('');
-      document.querySelectorAll('.service-select').forEach(sel => sel.innerHTML = options);
-    }
-
-    // =========================================================================
-    // ANIMATED ROLLING COUNTERS (IntersectionObserver + requestAnimationFrame)
-    // =========================================================================
-    let countersAnimated = false;
-    function observeCounters() {
-      const grid = document.getElementById('counters-grid');
-      if (!grid || countersAnimated) return;
-
-      const observer = new IntersectionObserver((entries) => {
-        if (entries[0].isIntersecting && !countersAnimated) {
-          countersAnimated = true;
-          grid.querySelectorAll('.counter-num').forEach(el => {
-            const target = parseInt(el.getAttribute('data-target'), 10);
-            const suffix = el.getAttribute('data-suffix') || '';
-            const duration = 1600;
-            const startTime = performance.now();
-
-            function tick(now) {
-              const elapsed = now - startTime;
-              const progress = Math.min(elapsed / duration, 1);
-              // Ease-out cubic
-              const eased = 1 - Math.pow(1 - progress, 3);
-              const value = Math.floor(eased * target);
-              el.textContent = `${value}${suffix}`;
-              if (progress < 1) {
-                requestAnimationFrame(tick);
-              } else {
-                el.textContent = `${target}${suffix}`;
-              }
-            }
-            requestAnimationFrame(tick);
-          });
-          observer.disconnect();
-        }
-      }, { threshold: 0.35 });
-
-      observer.observe(grid);
-    }
-
-    // =========================================================================
-    // SPA NAVIGATION & TRANSITIONS
-    // =========================================================================
-    let currentView = 'home';
-
-    function navigateTo(viewName) {
-      if (viewName === currentView && document.getElementById(`view-${viewName}`).classList.contains('visible')) {
+      const targetPage = document.getElementById(pageId);
+      if (targetPage) {
+        targetPage.classList.add('active');
         window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      // Update active nav link
+      const links = document.querySelectorAll('.nav-link');
+      links.forEach(l => {
+        if (l.getAttribute('onclick').includes(pageId)) {
+          l.classList.add('active');
+        }
+      });
+
+      // Close mobile menu if open
+      document.getElementById("navMenu").classList.remove("mobile-open");
+    }
+
+    // Mobile menu toggle
+    const mobileToggle = document.getElementById("mobileToggle");
+    const navMenu = document.getElementById("navMenu");
+    mobileToggle.addEventListener("click", () => {
+      navMenu.classList.toggle("mobile-open");
+    });
+
+    // Header scroll background & progress bar
+    const mainHeader = document.getElementById("mainHeader");
+    const scrollProgress = document.getElementById("scrollProgress");
+    let countersAnimated = false;
+
+    function handleScroll() {
+      const scrollY = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const scrolledPercent = (scrollY / docHeight) * 100;
+      
+      scrollProgress.style.width = scrolledPercent + "%";
+
+      if (scrollY > 40) {
+        mainHeader.classList.add("scrolled");
+      } else {
+        mainHeader.classList.remove("scrolled");
+      }
+
+      // Trigger counter animation when visible
+      const countersSection = document.querySelector(".counters-grid");
+      if (countersSection && !countersAnimated) {
+        const rect = countersSection.getBoundingClientRect();
+        if (rect.top < window.innerHeight - 50) {
+          animateCounters();
+          countersAnimated = true;
+        }
+      }
+    }
+
+    function animateCounters() {
+      const counters = document.querySelectorAll(".counter-num");
+      counters.forEach(counter => {
+        const target = parseInt(counter.getAttribute("data-target"));
+        let count = 0;
+        const duration = 1200; // ms
+        const stepTime = Math.max(Math.floor(duration / target), 15);
+        
+        const timer = setInterval(() => {
+          count += Math.ceil(target / 40);
+          if (count >= target) {
+            counter.textContent = target + (target === 10 ? "+" : target === 100 ? "%" : " óra");
+            clearInterval(timer);
+          } else {
+            counter.textContent = count;
+          }
+        }, stepTime);
+      });
+    }
+
+    // 4. BUILD SERVICES TABS
+    function buildServicesSection() {
+      const navContainer = document.getElementById("servicesTabs");
+      const contentContainer = document.getElementById("servicesTabContents");
+      
+      navContainer.innerHTML = "";
+      contentContainer.innerHTML = "";
+
+      SITE_CONFIG.services.forEach((cat, idx) => {
+        // Tab button
+        const btn = document.createElement("button");
+        btn.className = `tab-btn ${idx === 0 ? 'active' : ''}`;
+        btn.innerHTML = `<i class="${cat.icon}" style="margin-right: 8px;"></i> ${cat.category}`;
+        btn.onclick = () => switchTab(idx);
+        navContainer.appendChild(btn);
+
+        // Content panel
+        const panel = document.createElement("div");
+        panel.id = `tab-panel-${idx}`;
+        panel.className = `services-tab-content ${idx === 0 ? 'active' : ''}`;
+
+        let cardsHtml = `<div class="services-grid-cards">`;
+        cat.items.forEach(item => {
+          cardsHtml += `
+            <div class="service-subcard">
+              <div class="subcard-top">
+                <h4>${item.title}</h4>
+                <p>${item.desc}</p>
+                <ul class="subcard-points">
+                  ${item.points.map(pt => `<li><i class="fa-solid fa-check"></i> ${pt}</li>`).join("")}
+                </ul>
+              </div>
+              <div>
+                <div class="subcard-price">${item.price}</div>
+                <button class="btn-secondary" style="width: 100%; margin-top: 14px; font-size: 12.5px; padding: 10px;" onclick="openQuoteModal('${item.title}')">
+                  Ajánlatkérés erre <i class="fa-solid fa-chevron-right" style="font-size: 10px;"></i>
+                </button>
+              </div>
+            </div>
+          `;
+        });
+        cardsHtml += `</div>`;
+        panel.innerHTML = cardsHtml;
+        contentContainer.appendChild(panel);
+      });
+    }
+
+    function switchTab(idx) {
+      document.querySelectorAll(".tab-btn").forEach((btn, i) => {
+        btn.classList.toggle("active", i === idx);
+      });
+      document.querySelectorAll(".services-tab-content").forEach((panel, i) => {
+        panel.classList.toggle("active", i === idx);
+      });
+    }
+
+    // 5. MINI QUIZ LOGIC
+    let currentQuizStep = 1;
+    const quizData = { step1: "", step2: "", step3: "" };
+
+    function selectQuizOpt(stepNum, val) {
+      const stepEl = document.getElementById(`qStep${stepNum}`);
+      stepEl.querySelectorAll(".quiz-opt").forEach(opt => {
+        opt.classList.remove("selected");
+      });
+      event.currentTarget.classList.add("selected");
+      quizData[`step${stepNum}`] = val;
+    }
+
+    function nextQuizStep() {
+      if (currentQuizStep === 1 && !quizData.step1) {
+        alert("Kérjük, válasszon egy lehetőséget!");
+        return;
+      }
+      if (currentQuizStep === 2 && !quizData.step2) {
+        alert("Kérjük, válasszon egy lehetőséget!");
+        return;
+      }
+      if (currentQuizStep === 3 && !quizData.step3) {
+        alert("Kérjük, válasszon egy lehetőséget!");
         return;
       }
 
-      const oldSection = document.getElementById(`view-${currentView}`);
-      const newSection = document.getElementById(`view-${viewName}`);
-      if (!newSection) return;
-
-      document.querySelectorAll('.nav-btn').forEach(btn => {
-        const isActive = btn.getAttribute('data-nav') === viewName;
-        btn.classList.toggle('active-link', isActive);
-        btn.classList.toggle('text-white', isActive);
-        btn.classList.toggle('text-slate-300', !isActive);
-      });
-
-      if (oldSection) {
-        oldSection.classList.remove('visible');
-        setTimeout(() => {
-          oldSection.classList.remove('active');
-          activateSection(newSection, viewName);
-        }, 180);
-      } else {
-        activateSection(newSection, viewName);
+      if (currentQuizStep < 3) {
+        document.getElementById(`qStep${currentQuizStep}`).classList.remove("active");
+        currentQuizStep++;
+        document.getElementById(`qStep${currentQuizStep}`).classList.add("active");
+        document.getElementById("quizStepText").textContent = `${currentQuizStep} / 3 Lépés`;
+        document.getElementById("quizPrev").style.display = "block";
+      } else if (currentQuizStep === 3) {
+        document.getElementById(`qStep${currentQuizStep}`).classList.remove("active");
+        currentQuizStep++;
+        showQuizResult();
       }
     }
 
-    function activateSection(section, viewName) {
-      currentView = viewName;
-      section.classList.add('active');
-      window.scrollTo({ top: 0, behavior: 'instant' });
-      requestAnimationFrame(() => {
-        requestAnimationFrame(() => {
-          section.classList.add('visible');
-          observeReveals();
-          if (viewName === 'home') observeCounters();
-        });
-      });
-    }
-
-    function toggleMobileMenu() {
-      const menu = document.getElementById('mobile-menu');
-      const openIcon = document.getElementById('menu-icon-open');
-      const closeIcon = document.getElementById('menu-icon-close');
-      const isHidden = menu.classList.contains('hidden');
-      menu.classList.toggle('hidden', !isHidden);
-      openIcon.classList.toggle('hidden', isHidden);
-      closeIcon.classList.toggle('hidden', !isHidden);
-    }
-
-    function toggleFAQ(btn) {
-      const item = btn.closest('.faq-item');
-      const content = item.querySelector('.faq-content');
-      const isOpen = item.classList.contains('open');
-
-      document.querySelectorAll('.faq-item.open').forEach(other => {
-        if (other !== item) {
-          other.classList.remove('open');
-          other.querySelector('.faq-content').style.maxHeight = null;
+    function prevQuizStep() {
+      if (currentQuizStep > 1 && currentQuizStep <= 3) {
+        document.getElementById(`qStep${currentQuizStep}`).classList.remove("active");
+        currentQuizStep--;
+        document.getElementById(`qStep${currentQuizStep}`).classList.add("active");
+        document.getElementById("quizStepText").textContent = `${currentQuizStep} / 3 Lépés`;
+        if (currentQuizStep === 1) {
+          document.getElementById("quizPrev").style.display = "none";
         }
-      });
-
-      item.classList.toggle('open', !isOpen);
-      content.style.maxHeight = !isOpen ? content.scrollHeight + 'px' : null;
+      }
     }
 
-    let revealObserver;
-    function observeReveals() {
-      if (revealObserver) revealObserver.disconnect();
-      revealObserver = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('in-view');
-            revealObserver.unobserve(entry.target);
+    function showQuizResult() {
+      document.getElementById("quizStepText").textContent = "Eredmény";
+      document.getElementById("quizNext").style.display = "none";
+      document.getElementById("quizPrev").style.display = "none";
+      document.getElementById("qResult").classList.add("active");
+
+      const summaryEl = document.getElementById("quizResultSummary");
+      const tagsEl = document.getElementById("quizResultTags");
+
+      let summaryText = `Az Ön vállalkozása (${quizData.step1}, ${quizData.step2}) részére a törvényi előírások alapján az alábbiak elvégzése kiemelten fontos:`;
+      let tags = ["Munkavédelmi Szabályzat", "Kockázatértékelés (M-01)"];
+
+      if (quizData.step1 !== "Csak én (egyéni vállalkozó)") {
+        tags.push("Munkavédelmi oktatás", "Orvosi alkalmassági rend");
+      }
+      if (quizData.step2.includes("Építőipar") || quizData.step2.includes("Gyártás")) {
+        tags.push("Egyéni védőeszköz juttatási rend", "Gépvizsgálatok / Érintésvédelem");
+      }
+      if (quizData.step3.includes("Semmi") || quizData.step3.includes("régi")) {
+        tags.push("Sürgős dokumentáció pótlás");
+      }
+
+      summaryEl.textContent = summaryText;
+      tagsEl.innerHTML = tags.map(t => `<span class="quiz-result-tag">${t}</span>`).join("");
+    }
+
+    function applyQuizToQuote() {
+      const selectedServices = `Munkavédelmi felmérés (${quizData.step1}, ${quizData.step2})`;
+      openQuoteModal(selectedServices);
+    }
+
+    // 6. FAQ TOGGLE
+    function toggleFaq(header) {
+      const item = header.parentElement;
+      const isActive = item.classList.contains("active");
+      
+      document.querySelectorAll(".faq-item").forEach(el => {
+        el.classList.remove("active");
+        el.querySelector(".faq-content").style.maxHeight = null;
+      });
+
+      if (!isActive) {
+        item.classList.add("active");
+        const content = item.querySelector(".faq-content");
+        content.style.maxHeight = content.scrollHeight + "px";
+      }
+    }
+
+    // 7. MODALS (AJÁNLATKÉRÉS & LEGAL)
+    function openQuoteModal(prefilledService = "") {
+      const modal = document.getElementById("quoteModal");
+      modal.style.display = "flex";
+      if (prefilledService) {
+        const select = document.getElementById("m_service");
+        // Check if prefilled value exists or set custom note
+        let found = false;
+        for (let i = 0; i < select.options.length; i++) {
+          if (prefilledService.toLowerCase().includes(select.options[i].value.toLowerCase())) {
+            select.selectedIndex = i;
+            found = true;
+            break;
           }
-        });
-      }, { threshold: 0.12 });
-
-      document.querySelectorAll('.view-section.active .reveal').forEach(el => {
-        el.classList.remove('in-view');
-        revealObserver.observe(el);
-      });
-    }
-
-    window.addEventListener('scroll', () => {
-      const scrollTop = document.documentElement.scrollTop || document.body.scrollTop;
-      const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-      document.getElementById('scroll-progress').style.width = `${scrollHeight > 0 ? (scrollTop / scrollHeight) * 100 : 0}%`;
-    }, { passive: true });
-
-    // =========================================================================
-    // MODALS & FORMS
-    // =========================================================================
-    function openQuoteModal(preselect = '') {
-      const select = document.getElementById('m-service');
-      if (preselect && select) select.value = preselect;
-      document.getElementById('modal-feedback').classList.add('hidden');
-      document.getElementById('quote-modal').classList.add('open');
-      document.body.style.overflow = 'hidden';
+        }
+        if (!found) {
+          document.getElementById("m_msg").value = `Érdeklődés: ${prefilledService}\n`;
+        }
+      }
     }
 
     function closeQuoteModal() {
-      document.getElementById('quote-modal').classList.remove('open');
-      document.body.style.overflow = '';
+      document.getElementById("quoteModal").style.display = "none";
     }
 
     function openLegalModal(type) {
-      const titleEl = document.getElementById('legal-modal-title');
-      const bodyEl = document.getElementById('legal-modal-body');
+      const modal = document.getElementById("legalModal");
+      const title = document.getElementById("legalModalTitle");
+      const content = document.getElementById("legalModalContent");
 
       if (type === 'impresszum') {
-        titleEl.textContent = 'Impresszum';
-        bodyEl.innerHTML = `
-          <p><strong>Szolgáltató neve:</strong> ${SITE_CONFIG.name} egyéni vállalkozó</p>
-          <p><strong>Székhely / Város:</strong> ${SITE_CONFIG.address || SITE_CONFIG.city}</p>
-          ${SITE_CONFIG.taxNumber ? `<p><strong>Adószám:</strong> ${SITE_CONFIG.taxNumber}</p>` : `<p><strong>Adószám:</strong> [Később megadandó]</p>`}
-          ${SITE_CONFIG.bankName ? `<p><strong>Számlavezető bank:</strong> ${SITE_CONFIG.bankName}</p>` : ''}
-          ${SITE_CONFIG.bankAccount ? `<p><strong>Bankszámlaszám:</strong> ${SITE_CONFIG.bankAccount}</p>` : ''}
-          <p><strong>E-mail:</strong> <a href="mailto:${SITE_CONFIG.email}" class="text-brandDark font-semibold underline">${SITE_CONFIG.email}</a></p>
-          <p><strong>Telefon:</strong> <a href="tel:${SITE_CONFIG.phoneHref}" class="text-brandDark font-semibold underline">${SITE_CONFIG.phone}</a></p>
+        title.textContent = "Impresszum";
+        content.innerHTML = `
+          <p><strong>Szolgáltató neve:</strong> ${SITE_CONFIG.name}</p>
+          <p><strong>Vállalkozási forma:</strong> ${SITE_CONFIG.type}</p>
+          <p><strong>Székhely / Szolgáltatási terület:</strong> ${SITE_CONFIG.city}, Magyarország ${SITE_CONFIG.address ? `(${SITE_CONFIG.address})` : ''}</p>
+          <p><strong>Adószám:</strong> ${SITE_CONFIG.taxNumber}</p>
+          <p><strong>Nyilvántartási szám:</strong> ${SITE_CONFIG.regNumber}</p>
+          <p><strong>Telefonszám:</strong> ${SITE_CONFIG.phone}</p>
+          <p><strong>E-mail cím:</strong> ${SITE_CONFIG.email}</p>
+          <p><strong>Hatóság / Nyilvántartó szerv:</strong> Nemzeti Adó- és Vámhivatal, Kereskedelmi és Iparkamara</p>
+          <p style="margin-top: 15px; font-size: 12px; color: var(--color-text-muted);">Az oldal tartalmának jogosulatlan másolása jogi következményeket vonhat maga után.</p>
         `;
       } else {
-        titleEl.textContent = 'Adatvédelmi tájékoztató';
-        bodyEl.innerHTML = `
-          <p><strong>Adatkezelő:</strong> ${SITE_CONFIG.name} egyéni vállalkozó (${SITE_CONFIG.email}, ${SITE_CONFIG.phone})</p>
-          <p><strong>Az adatkezelés célja:</strong> A weboldalon található kapcsolatfelvételi és ajánlatkérő űrlapokon megadott adatokat kizárólag az Ön megkeresésének megválaszolása és árajánlat készítése céljából kezeljük.</p>
-          <p><strong>Adattovábbítás:</strong> A megadott személyes adatokat harmadik félnek nem adjuk át, és nem használjuk fel kéretlen reklámküldésre.</p>
-          <p><strong>Tájékoztatás és törlés:</strong> Adatai módosítását vagy törlését bármikor kérheti a fenti e-mail címen.</p>
+        title.textContent = "Adatvédelmi tájékoztató";
+        content.innerHTML = `
+          <p><strong>Adatkezelő:</strong> ${SITE_CONFIG.name} egyéni vállalkozó (${SITE_CONFIG.email})</p>
+          <p style="margin-top: 10px;"><strong>1. Az adatkezelés célja:</strong> Az ajánlatkérő űrlapon és kapcsolati űrlapon megadott adatok (név, e-mail cím, telefonszám, üzenet) kezelése kizárólag a kapcsolatfelvétel, konzultáció és árajánlat adása céljából történik.</p>
+          <p style="margin-top: 10px;"><strong>2. Jogalap:</strong> Az Ön önkéntes hozzájárulása (GDPR 6. cikk (1) bek. a) pont).</p>
+          <p style="margin-top: 10px;"><strong>3. Időtartam:</strong> Az adatokat az ajánlatadástól vagy kapcsolatfelvételtől számított legfeljebb 1 évig, vagy az Ön törlési kérelméig tároljuk, kivéve ha szerződéskötés történik.</p>
+          <p style="margin-top: 10px;"><strong>4. Az Ön jogai:</strong> Önnek joga van hozzáférést kérni az adataihoz, kérheti azok helyesbítését, törlését, illetve tiltakozhat az adatkezelés ellen az ${SITE_CONFIG.email} címen.</p>
+          <p style="margin-top: 10px;">Jogorvoslati lehetőség: Nemzeti Adatvédelmi és Információszabadság Hatóság (NAIH, www.naih.hu).</p>
         `;
       }
-
-      document.getElementById('legal-modal').classList.add('open');
-      document.body.style.overflow = 'hidden';
+      modal.style.display = "flex";
     }
 
     function closeLegalModal() {
-      document.getElementById('legal-modal').classList.remove('open');
-      document.body.style.overflow = '';
+      document.getElementById("legalModal").style.display = "none";
     }
 
-    function handleFormSubmit(event, formId, feedbackId) {
-      event.preventDefault();
-      const form = document.getElementById(formId);
-      const feedback = document.getElementById(feedbackId);
-      feedback.className = 'mt-3 p-3.5 rounded-lg text-xs font-medium bg-emerald-50 text-emerald-800 border border-emerald-200';
-      feedback.textContent = 'Köszönjük a megkeresést! Üzenetét rögzítettük, hamarosan felveszem Önnel a kapcsolatot.';
-      feedback.classList.remove('hidden');
-      form.reset();
-      if (formId === 'modal-quote-form') {
-        setTimeout(closeQuoteModal, 2200);
+    // Cookie consent handler
+    function handleCookie(accepted) {
+      if (accepted) {
+        localStorage.setItem("cookiesAccepted", "true");
       }
+      document.getElementById("cookieBanner").style.display = "none";
     }
 
-    // Cookie Banner
-    function initCookieBanner() {
-      try {
-        if (!localStorage.getItem('ki_cookie_consent')) {
-          setTimeout(() => document.getElementById('cookie-banner').classList.remove('hidden'), 800);
-        }
-      } catch (e) {}
-    }
-    function setCookieChoice(val) {
-      try { localStorage.setItem('ki_cookie_consent', val); } catch (e) {}
-      document.getElementById('cookie-banner').classList.add('hidden');
+    // Close modals on clicking outside
+    window.onclick = function(event) {
+      const quoteModal = document.getElementById("quoteModal");
+      const legalModal = document.getElementById("legalModal");
+      if (event.target === quoteModal) quoteModal.style.display = "none";
+      if (event.target === legalModal) legalModal.style.display = "none";
+    };
+
+    // 8. FORM SUBMISSIONS (FOR TESTING / PRODUCTION)
+    function handleFormSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById("c_name").value;
+      const email = document.getElementById("c_email").value;
+      const phone = document.getElementById("c_phone").value;
+      const service = document.getElementById("c_service").value;
+      const message = document.getElementById("c_message").value;
+
+      alert(`Köszönjük, ${name}!\nÜzenetét sikeresen rögzítettük.\n\nHamarosan keresem a megadott elérhetőségeken:\nTelefon: ${phone}\nE-mail: ${email}`);
+      document.getElementById("contactForm").reset();
     }
 
-    // Initialize on DOM load
-    window.addEventListener('DOMContentLoaded', () => {
-      applyConfig();
-      const home = document.getElementById('view-home');
-      home.classList.add('active');
-      document.querySelectorAll('.nav-btn[data-nav="home"]').forEach(btn => {
-        btn.classList.add('active-link', 'text-white');
-        btn.classList.remove('text-slate-300');
-      });
-      requestAnimationFrame(() => {
-        home.classList.add('visible');
-        observeReveals();
-        observeCounters();
-      });
-      initCookieBanner();
-    });
+    function handleModalSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById("m_name").value;
+      const email = document.getElementById("m_email").value;
+      const phone = document.getElementById("m_phone").value;
+      const service = document.getElementById("m_service").value;
 
-    window.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') {
-        closeQuoteModal();
-        closeLegalModal();
-      }
-    });
+      alert(`Köszönjük az ajánlatkérést, ${name}!\n\nKiválasztott terület: ${service}\n\nLegkésőbb 24 órán belül küldöm a tájékoztatót vagy felveszem Önnel a kapcsolatot telefonon: ${phone}.`);
+      closeQuoteModal();
+      document.getElementById("modalQuoteForm").reset();
+    }
   </script>
 </body>
 </html>
