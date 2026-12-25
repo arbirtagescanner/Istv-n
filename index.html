@@ -341,6 +341,12 @@
       box-shadow: 0 6px 20px rgba(11, 110, 92, 0.25);
     }
 
+    .btn-main:disabled {
+      opacity: 0.7;
+      cursor: not-allowed;
+      transform: none;
+    }
+
     .btn-secondary {
       display: inline-flex;
       align-items: center;
@@ -938,6 +944,29 @@
     .checkbox-group input { margin-top: 3px; }
     .checkbox-group label { font-size: 12px; color: var(--color-text-muted); }
     .checkbox-group label a { color: var(--color-primary); }
+
+    .form-status {
+      display: none;
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    .form-status.success {
+      display: block;
+      background-color: #EBF7F4;
+      color: #074B3E;
+      border: 1px solid rgba(11, 110, 92, 0.25);
+    }
+
+    .form-status.error {
+      display: block;
+      background-color: #FDF2F2;
+      color: #9B1C1C;
+      border: 1px solid rgba(217, 83, 79, 0.3);
+    }
 
     /* MODALS */
     .modal-overlay {
@@ -1618,7 +1647,7 @@
 
           <div class="form-card">
             <h3 style="font-size: 18px; margin-bottom: 18px;"><i class="fa-regular fa-paper-plane"></i> <span data-i18n="form_h">Üzenetküldés</span></h3>
-            <form action="https://formsubmit.co/kuruczistvan74@gmail.com" method="POST">
+            <form class="ajax-form" action="https://formsubmit.co/kuruczistvan74@gmail.com" method="POST">
               <input type="hidden" name="_subject" value="Új üzenet a weboldalról (Kapcsolat)">
               <input type="hidden" name="_template" value="table">
               <input type="hidden" name="_captcha" value="false">
@@ -1657,6 +1686,7 @@
               <button type="submit" class="btn-main" style="width: 100%; justify-content: center;">
                 <i class="fa-solid fa-paper-plane"></i> <span data-i18n="f_submit">Üzenet elküldése</span>
               </button>
+              <div class="form-status"></div>
             </form>
           </div>
         </div>
@@ -1709,7 +1739,7 @@
         <p style="font-size: 13px; color: var(--color-text-muted); margin-top: 4px;">Kurucz István — Miskolc • Nyíregyháza • Debrecen • Eger</p>
       </div>
       <div class="modal-body">
-        <form action="https://formsubmit.co/kuruczistvan74@gmail.com" method="POST">
+        <form class="ajax-form" action="https://formsubmit.co/kuruczistvan74@gmail.com" method="POST">
           <input type="hidden" name="_subject" value="Új ajánlatkérés a weboldalról (Modal)">
           <input type="hidden" name="_template" value="table">
           <input type="hidden" name="_captcha" value="false">
@@ -1750,6 +1780,7 @@
           <button type="submit" class="btn-main" style="width: 100%; justify-content: center;">
             <i class="fa-solid fa-paper-plane"></i> <span data-i18n="f_submit">Üzenet elküldése</span>
           </button>
+          <div class="form-status"></div>
         </form>
       </div>
     </div>
@@ -1889,6 +1920,7 @@
         info_phone: "Telefon", info_email: "E-mail", info_area: "Szolgáltatási terület", info_addr: "Cím", info_hours: "Elérhetőség", info_hours_val: "Hétfő – Péntek: 8:00 – 17:00",
         form_h: "Üzenetküldés", f_name: "Név / Cégnév *", f_email: "E-mail cím *", f_phone: "Telefonszám *", f_service: "Szolgáltatás", f_msg: "Üzenet / Rövid leírás *",
         f_gdpr: "Elfogadom az", f_gdpr_link: "Adatkezelési tájékoztatót", f_submit: "Üzenet elküldése",
+        f_sending: "Küldés...", f_ok: "Köszönjük! Üzenetét sikeresen elküldtük.", f_err: "Hiba történt a küldés során. Kérjük, próbálja újra.", f_net_err: "Hálózati hiba. Ellenőrizze az internetkapcsolatot.",
         faq_title: 'Gyakori <span>kérdések</span>',
         faq1_q: "Mikor kötelező munkavédelmi szakembert alkalmazni?", faq1_a: "A munkavédelmi törvény szerint minden olyan munkáltatónak, aki legalább 1 fő munkavállalót foglalkoztat, kötelező munkavédelmi feladatokat ellátnia. A veszélyességi osztálytól és létszámtól függően szakember megbízása kötelező.",
         faq2_q: "Milyen gyakran kell frissíteni a kockázatértékelést?", faq2_a: "Legalább 3 évente kötelező felülvizsgálni, illetve soron kívül új technológia, új gép bevezetése vagy munkabaleset esetén.",
@@ -1954,6 +1986,7 @@
         info_phone: "Phone", info_email: "Email", info_area: "Service Area", info_addr: "Address", info_hours: "Availability", info_hours_val: "Monday – Friday: 8:00 – 17:00",
         form_h: "Send a Message", f_name: "Name / Company *", f_email: "Email Address *", f_phone: "Phone Number *", f_service: "Service", f_msg: "Message / Brief Description *",
         f_gdpr: "I accept the", f_gdpr_link: "Privacy Policy", f_submit: "Send Message",
+        f_sending: "Sending...", f_ok: "Thank you! Your message has been sent.", f_err: "An error occurred while sending. Please try again.", f_net_err: "Network error. Please check your internet connection.",
         faq_title: 'Frequently asked <span>questions</span>',
         faq1_q: "When is a safety specialist legally required?", faq1_a: "Under Hungarian law, every employer with at least 1 employee must fulfill occupational safety duties; specialist involvement depends on headcount and hazard class.",
         faq2_q: "How often must risk assessments be updated?", faq2_a: "At least every 3 years, or immediately after new technology, new machinery, or a work accident.",
@@ -2019,6 +2052,7 @@
         info_phone: "Телефон", info_email: "E-mail", info_area: "Регион работы", info_addr: "Адрес", info_hours: "Время работы", info_hours_val: "Понедельник – Пятница: 8:00 – 17:00",
         form_h: "Отправить сообщение", f_name: "Имя / Компания *", f_email: "E-mail *", f_phone: "Телефон *", f_service: "Услуга", f_msg: "Сообщение / Краткое описание *",
         f_gdpr: "Я принимаю", f_gdpr_link: "Политику конфиденциальности", f_submit: "Отправить сообщение",
+        f_sending: "Отправка...", f_ok: "Спасибо! Ваша заявка успешно отправлена.", f_err: "Ошибка при отправке. Попробуйте ещё раз.", f_net_err: "Ошибка сети. Проверьте подключение к интернету.",
         faq_title: 'Частые <span>вопросы</span>',
         faq1_q: "Когда обязательно привлекать специалиста по охране труда?", faq1_a: "По закону Венгрии каждый работодатель минимум с 1 сотрудником обязан выполнять нормы охраны труда; участие специалиста зависит от численности и класса опасности.",
         faq2_q: "Как часто нужно обновлять оценку рисков?", faq2_a: "Не реже 1 раза в 3 года, а также внепланово при внедрении нового оборудования, технологий или после несчастного случая.",
@@ -2084,6 +2118,7 @@
         info_phone: "Телефон", info_email: "E-mail", info_area: "Регіон роботи", info_addr: "Адреса", info_hours: "Графік", info_hours_val: "Понеділок – П'ятниця: 8:00 – 17:00",
         form_h: "Надіслати повідомлення", f_name: "Ім'я / Компанія *", f_email: "E-mail *", f_phone: "Телефон *", f_service: "Послуга", f_msg: "Повідомлення *",
         f_gdpr: "Я приймаю", f_gdpr_link: "Політику конфіденційності", f_submit: "Надіслати повідомлення",
+        f_sending: "Надсилання...", f_ok: "Дякуємо! Вашу заявку успішно надіслано.", f_err: "Помилка під час надсилання. Спробуйте ще раз.", f_net_err: "Помилка мережі. Перевірте інтернет-з'єднання.",
         faq_title: 'Часті <span>питання</span>',
         faq1_q: "Коли обов'язково залучати спеціаліста з охорони праці?", faq1_a: "За законом Угорщини кожен роботодавець мінімум з 1 працівником зобов'язаний виконувати норми охорони праці.",
         faq2_q: "Як часто потрібно оновлювати оцінку ризиків?", faq2_a: "Щонайменше раз на 3 роки або позапланово після зміни обладнання чи нещасного випадку.",
@@ -2149,6 +2184,7 @@
         info_phone: "电话", info_email: "电子邮箱", info_area: "服务区域", info_addr: "地址", info_hours: "工作时间", info_hours_val: "周一至周五：8:00 – 17:00",
         form_h: "发送消息", f_name: "姓名 / 公司 *", f_email: "电子邮箱 *", f_phone: "电话 *", f_service: "服务项目", f_msg: "留言 / 简述 *",
         f_gdpr: "我已阅读并同意", f_gdpr_link: "隐私政策", f_submit: "发送消息",
+        f_sending: "正在发送...", f_ok: "谢谢！您的消息已成功发送。", f_err: "发送失败，请重试。", f_net_err: "网络错误，请检查网络连接。",
         faq_title: '常见<span>问题</span>',
         faq1_q: "何时必须聘请职业安全专家？", faq1_a: "根据匈牙利法律，凡雇用至少1名员工的雇主都必须履行职业安全义务。",
         faq2_q: "风险评估多久更新一次？", faq2_a: "至少每3年复审一次；引入新设备、新工艺或发生工伤事故后需立即更新。",
@@ -2202,6 +2238,52 @@
       if (!localStorage.getItem("cookiesAccepted")) {
         setTimeout(() => { document.getElementById("cookieBanner").style.display = "block"; }, 1200);
       }
+
+      // AJAX FormSubmit handler (forces POST, no redirect errors)
+      document.querySelectorAll("form.ajax-form").forEach(form => {
+        form.addEventListener("submit", async (e) => {
+          e.preventDefault();
+          const btn = form.querySelector('button[type="submit"]');
+          const statusEl = form.querySelector(".form-status");
+          const originalHTML = btn.innerHTML;
+          const dict = TRANSLATIONS[currentLang];
+
+          btn.disabled = true;
+          btn.textContent = dict.f_sending;
+          statusEl.className = "form-status";
+          statusEl.textContent = "";
+
+          try {
+            const res = await fetch(`https://formsubmit.co/ajax/${SITE_CONFIG.email}`, {
+              method: "POST",
+              headers: { "Accept": "application/json" },
+              body: new FormData(form)
+            });
+
+            if (res.ok) {
+              statusEl.className = "form-status success";
+              statusEl.textContent = dict.f_ok;
+              form.reset();
+              if (form.closest("#quoteModal")) {
+                setTimeout(() => {
+                  closeQuoteModal();
+                  statusEl.className = "form-status";
+                  statusEl.textContent = "";
+                }, 1800);
+              }
+            } else {
+              statusEl.className = "form-status error";
+              statusEl.textContent = dict.f_err;
+            }
+          } catch {
+            statusEl.className = "form-status error";
+            statusEl.textContent = dict.f_net_err;
+          } finally {
+            btn.disabled = false;
+            btn.innerHTML = originalHTML;
+          }
+        });
+      });
 
       window.addEventListener("scroll", handleScroll);
       handleScroll();
